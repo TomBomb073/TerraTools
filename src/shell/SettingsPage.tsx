@@ -17,8 +17,25 @@ export function SettingsPage() {
   const navigate = useNavigate();
   const appearanceLabel = appearance.find((item) => item.id === settings.mode)?.label ?? "Dark";
   return (
-    <main>
+    <main className="settings-layout">
       <section className="panel settings-card">
+        <h2 className="settings-column-title">App settings</h2>
+        <UpdatesPanel />
+        <div className="setting-block">
+          <h2>Super secret settings</h2>
+          <p className="lede">Turns beta and dev features on. They stay hidden until this is enabled.</p>
+          <Toggle checked={secrets.enabled} onChange={secrets.setEnabled} label="Show extra & beta features" />
+          {secrets.enabled && (
+            <div className="secret-features">
+              <h3>Secret Settings</h3>
+              <p className="lede">Try beta, development, and secret features.</p>
+              <Button variant="secondary" onClick={() => navigate("/feedback")}>Open feedback</Button>
+            </div>
+          )}
+        </div>
+      </section>
+      <section className="panel settings-card">
+        <h2 className="settings-column-title">Appearance</h2>
         <div className="setting-block">
           <h2>Theme</h2>
           {settings.families.length > 1 ? (
@@ -63,19 +80,6 @@ export function SettingsPage() {
             <span className="scale-readout">{settings.percent}%</span>
             <Button variant="secondary" onClick={() => settings.setPercent(100)}>Reset</Button>
           </div>
-        </div>
-        <UpdatesPanel />
-        <div className="setting-block">
-          <h2>Super secret settings</h2>
-          <p className="lede">Turns beta and dev features on. They stay hidden until this is enabled.</p>
-          <Toggle checked={secrets.enabled} onChange={secrets.setEnabled} label="Show beta and dev features" />
-          {secrets.enabled && (
-            <div className="secret-features">
-              <h3>Secret Settings</h3>
-              <p className="lede">Try beta, development, and secret features.</p>
-              <Button variant="secondary" onClick={() => navigate("/feedback")}>Open feedback</Button>
-            </div>
-          )}
         </div>
       </section>
     </main>

@@ -7,4 +7,6 @@ export interface ToolDefinition {
   icon: string;
   route: string;
   category: ToolCategory;
+  /** Hidden until Super secret settings are on. The tool keeps its own category. */
+  requiresSecrets?: boolean;
 }

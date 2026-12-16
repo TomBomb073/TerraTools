@@ -1,0 +1,4708 @@
+{
+  "gameVersion": "1.4.6.2",
+  "itemDataGenerated": "2026-12-06 17:15:51 (+00:00)",
+  "itemSource": "https://terraria.wiki.gg/wiki/Module:Iteminfo/luadata",
+  "classTagSource": "https://terraria.wiki.gg/wiki/Guide:Armor_stat_table",
+  "iconSource": "https://terraria.wiki.gg individual File:<item>.png inventory sprites",
+  "note": "Desktop Terraria armour and accessories. Vanity-flagged items are excluded. Class tags only group the picker; they are not DPS bonuses. Damage math is applied in loadout.ts and only for effects the calculator models.",
+  "counts": {
+    "head": 105,
+    "body": 81,
+    "legs": 70,
+    "accessory": 352
+  },
+  "missingIcons": [],
+  "items": [
+    {
+      "id": "copper-watch",
+      "name": "Copper Watch",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "copper-watch.png"
+    },
+    {
+      "id": "silver-watch",
+      "name": "Silver Watch",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "silver-watch.png"
+    },
+    {
+      "id": "gold-watch",
+      "name": "Gold Watch",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "gold-watch.png"
+    },
+    {
+      "id": "depth-meter",
+      "name": "Depth Meter",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "depth-meter.png"
+    },
+    {
+      "id": "goggles",
+      "name": "Goggles",
+      "slot": "head",
+      "tags": [],
+      "icon": "goggles.png"
+    },
+    {
+      "id": "band-of-regeneration",
+      "name": "Band of Regeneration",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "band-of-regeneration.png"
+    },
+    {
+      "id": "cloud-in-a-bottle",
+      "name": "Cloud in a Bottle",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "cloud-in-a-bottle.png"
+    },
+    {
+      "id": "hermes-boots",
+      "name": "Hermes Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "hermes-boots.png"
+    },
+    {
+      "id": "copper-greaves",
+      "name": "Copper Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "copper-greaves.png"
+    },
+    {
+      "id": "iron-greaves",
+      "name": "Iron Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "iron-greaves.png"
+    },
+    {
+      "id": "silver-greaves",
+      "name": "Silver Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "silver-greaves.png"
+    },
+    {
+      "id": "gold-greaves",
+      "name": "Gold Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "gold-greaves.png"
+    },
+    {
+      "id": "copper-chainmail",
+      "name": "Copper Chainmail",
+      "slot": "body",
+      "tags": [],
+      "icon": "copper-chainmail.png"
+    },
+    {
+      "id": "iron-chainmail",
+      "name": "Iron Chainmail",
+      "slot": "body",
+      "tags": [],
+      "icon": "iron-chainmail.png"
+    },
+    {
+      "id": "silver-chainmail",
+      "name": "Silver Chainmail",
+      "slot": "body",
+      "tags": [],
+      "icon": "silver-chainmail.png"
+    },
+    {
+      "id": "gold-chainmail",
+      "name": "Gold Chainmail",
+      "slot": "body",
+      "tags": [],
+      "icon": "gold-chainmail.png"
+    },
+    {
+      "id": "mining-helmet",
+      "name": "Mining Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "mining-helmet.png"
+    },
+    {
+      "id": "copper-helmet",
+      "name": "Copper Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "copper-helmet.png"
+    },
+    {
+      "id": "iron-helmet",
+      "name": "Iron Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "iron-helmet.png"
+    },
+    {
+      "id": "silver-helmet",
+      "name": "Silver Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "silver-helmet.png"
+    },
+    {
+      "id": "gold-helmet",
+      "name": "Gold Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "gold-helmet.png"
+    },
+    {
+      "id": "shadow-greaves",
+      "name": "Shadow Greaves",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "shadow-greaves.png"
+    },
+    {
+      "id": "shadow-scalemail",
+      "name": "Shadow Scalemail",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "shadow-scalemail.png"
+    },
+    {
+      "id": "shadow-helmet",
+      "name": "Shadow Helmet",
+      "slot": "head",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "shadow-helmet.png"
+    },
+    {
+      "id": "band-of-starpower",
+      "name": "Band of Starpower",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "band-of-starpower.png"
+    },
+    {
+      "id": "meteor-helmet",
+      "name": "Meteor Helmet",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "meteor-helmet.png"
+    },
+    {
+      "id": "meteor-suit",
+      "name": "Meteor Suit",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "meteor-suit.png"
+    },
+    {
+      "id": "meteor-leggings",
+      "name": "Meteor Leggings",
+      "slot": "legs",
+      "tags": [
+        "magic"
+      ],
+      "icon": "meteor-leggings.png"
+    },
+    {
+      "id": "rocket-boots",
+      "name": "Rocket Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "rocket-boots.png"
+    },
+    {
+      "id": "necro-helmet",
+      "name": "Necro Helmet",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "necro-helmet.png"
+    },
+    {
+      "id": "necro-breastplate",
+      "name": "Necro Breastplate",
+      "slot": "body",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "necro-breastplate.png"
+    },
+    {
+      "id": "necro-greaves",
+      "name": "Necro Greaves",
+      "slot": "legs",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "necro-greaves.png"
+    },
+    {
+      "id": "cobalt-shield",
+      "name": "Cobalt Shield",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "cobalt-shield.png"
+    },
+    {
+      "id": "lucky-horseshoe",
+      "name": "Lucky Horseshoe",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lucky-horseshoe.png"
+    },
+    {
+      "id": "shiny-red-balloon",
+      "name": "Shiny Red Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "shiny-red-balloon.png"
+    },
+    {
+      "id": "flipper",
+      "name": "Flipper",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "flipper.png"
+    },
+    {
+      "id": "obsidian-skull",
+      "name": "Obsidian Skull",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "obsidian-skull.png"
+    },
+    {
+      "id": "empty-bucket",
+      "name": "Empty Bucket",
+      "slot": "head",
+      "tags": [],
+      "icon": "empty-bucket.png"
+    },
+    {
+      "id": "feral-claws",
+      "name": "Feral Claws",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "feral-claws.png"
+    },
+    {
+      "id": "anklet-of-the-wind",
+      "name": "Anklet of the Wind",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "anklet-of-the-wind.png"
+    },
+    {
+      "id": "shackle",
+      "name": "Shackle",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "shackle.png"
+    },
+    {
+      "id": "natures-gift",
+      "name": "Nature's Gift",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "natures-gift.png"
+    },
+    {
+      "id": "jungle-hat",
+      "name": "Jungle Hat",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "jungle-hat.png"
+    },
+    {
+      "id": "jungle-shirt",
+      "name": "Jungle Shirt",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "jungle-shirt.png"
+    },
+    {
+      "id": "jungle-pants",
+      "name": "Jungle Pants",
+      "slot": "legs",
+      "tags": [
+        "magic"
+      ],
+      "icon": "jungle-pants.png"
+    },
+    {
+      "id": "molten-helmet",
+      "name": "Molten Helmet",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "molten-helmet.png"
+    },
+    {
+      "id": "molten-breastplate",
+      "name": "Molten Breastplate",
+      "slot": "body",
+      "tags": [
+        "melee"
+      ],
+      "icon": "molten-breastplate.png"
+    },
+    {
+      "id": "molten-greaves",
+      "name": "Molten Greaves",
+      "slot": "legs",
+      "tags": [
+        "melee"
+      ],
+      "icon": "molten-greaves.png"
+    },
+    {
+      "id": "wizard-hat",
+      "name": "Wizard Hat",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "wizard-hat.png"
+    },
+    {
+      "id": "ninja-hood",
+      "name": "Ninja Hood",
+      "slot": "head",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "ninja-hood.png"
+    },
+    {
+      "id": "ninja-shirt",
+      "name": "Ninja Shirt",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "ninja-shirt.png"
+    },
+    {
+      "id": "ninja-pants",
+      "name": "Ninja Pants",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "ninja-pants.png"
+    },
+    {
+      "id": "guide-voodoo-doll",
+      "name": "Guide Voodoo Doll",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "guide-voodoo-doll.png"
+    },
+    {
+      "id": "diving-helmet",
+      "name": "Diving Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "diving-helmet.png"
+    },
+    {
+      "id": "aglet",
+      "name": "Aglet",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "aglet.png"
+    },
+    {
+      "id": "cobalt-hat",
+      "name": "Cobalt Hat",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "cobalt-hat.png"
+    },
+    {
+      "id": "cobalt-helmet",
+      "name": "Cobalt Helmet",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "cobalt-helmet.png"
+    },
+    {
+      "id": "cobalt-mask",
+      "name": "Cobalt Mask",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "cobalt-mask.png"
+    },
+    {
+      "id": "cobalt-breastplate",
+      "name": "Cobalt Breastplate",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "cobalt-breastplate.png"
+    },
+    {
+      "id": "cobalt-leggings",
+      "name": "Cobalt Leggings",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "cobalt-leggings.png"
+    },
+    {
+      "id": "mythril-hood",
+      "name": "Mythril Hood",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "mythril-hood.png"
+    },
+    {
+      "id": "mythril-helmet",
+      "name": "Mythril Helmet",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "mythril-helmet.png"
+    },
+    {
+      "id": "mythril-hat",
+      "name": "Mythril Hat",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "mythril-hat.png"
+    },
+    {
+      "id": "mythril-chainmail",
+      "name": "Mythril Chainmail",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "mythril-chainmail.png"
+    },
+    {
+      "id": "mythril-greaves",
+      "name": "Mythril Greaves",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "mythril-greaves.png"
+    },
+    {
+      "id": "compass",
+      "name": "Compass",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "compass.png"
+    },
+    {
+      "id": "diving-gear",
+      "name": "Diving Gear",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "diving-gear.png"
+    },
+    {
+      "id": "gps",
+      "name": "GPS",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "gps.png"
+    },
+    {
+      "id": "obsidian-horseshoe",
+      "name": "Obsidian Horseshoe",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "obsidian-horseshoe.png"
+    },
+    {
+      "id": "obsidian-shield",
+      "name": "Obsidian Shield",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "obsidian-shield.png"
+    },
+    {
+      "id": "cloud-in-a-balloon",
+      "name": "Cloud in a Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "cloud-in-a-balloon.png"
+    },
+    {
+      "id": "adamantite-headgear",
+      "name": "Adamantite Headgear",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "adamantite-headgear.png"
+    },
+    {
+      "id": "adamantite-helmet",
+      "name": "Adamantite Helmet",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "adamantite-helmet.png"
+    },
+    {
+      "id": "adamantite-mask",
+      "name": "Adamantite Mask",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "adamantite-mask.png"
+    },
+    {
+      "id": "adamantite-breastplate",
+      "name": "Adamantite Breastplate",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "adamantite-breastplate.png"
+    },
+    {
+      "id": "adamantite-leggings",
+      "name": "Adamantite Leggings",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "adamantite-leggings.png"
+    },
+    {
+      "id": "spectre-boots",
+      "name": "Spectre Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "spectre-boots.png"
+    },
+    {
+      "id": "toolbelt",
+      "name": "Toolbelt",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "toolbelt.png"
+    },
+    {
+      "id": "mining-shirt",
+      "name": "Mining Shirt",
+      "slot": "body",
+      "tags": [],
+      "icon": "mining-shirt.png"
+    },
+    {
+      "id": "mining-pants",
+      "name": "Mining Pants",
+      "slot": "legs",
+      "tags": [],
+      "icon": "mining-pants.png"
+    },
+    {
+      "id": "moon-charm",
+      "name": "Moon Charm",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "moon-charm.png"
+    },
+    {
+      "id": "sorcerer-emblem",
+      "name": "Sorcerer Emblem",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sorcerer-emblem.png"
+    },
+    {
+      "id": "warrior-emblem",
+      "name": "Warrior Emblem",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "warrior-emblem.png"
+    },
+    {
+      "id": "ranger-emblem",
+      "name": "Ranger Emblem",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "ranger-emblem.png"
+    },
+    {
+      "id": "demon-wings",
+      "name": "Demon Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "demon-wings.png"
+    },
+    {
+      "id": "angel-wings",
+      "name": "Angel Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "angel-wings.png"
+    },
+    {
+      "id": "neptunes-shell",
+      "name": "Neptune's Shell",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "neptunes-shell.png"
+    },
+    {
+      "id": "star-cloak",
+      "name": "Star Cloak",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "star-cloak.png"
+    },
+    {
+      "id": "philosophers-stone",
+      "name": "Philosopher's Stone",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "philosophers-stone.png"
+    },
+    {
+      "id": "titan-glove",
+      "name": "Titan Glove",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "titan-glove.png"
+    },
+    {
+      "id": "hallowed-plate-mail",
+      "name": "Hallowed Plate Mail",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "hallowed-plate-mail.png"
+    },
+    {
+      "id": "hallowed-greaves",
+      "name": "Hallowed Greaves",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "hallowed-greaves.png"
+    },
+    {
+      "id": "hallowed-helmet",
+      "name": "Hallowed Helmet",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "hallowed-helmet.png"
+    },
+    {
+      "id": "cross-necklace",
+      "name": "Cross Necklace",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "cross-necklace.png"
+    },
+    {
+      "id": "mana-flower",
+      "name": "Mana Flower",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "mana-flower.png"
+    },
+    {
+      "id": "hallowed-headgear",
+      "name": "Hallowed Headgear",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "hallowed-headgear.png"
+    },
+    {
+      "id": "hallowed-mask",
+      "name": "Hallowed Mask",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "hallowed-mask.png"
+    },
+    {
+      "id": "music-box",
+      "name": "Music Box",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "music-box.png"
+    },
+    {
+      "id": "reds-wings",
+      "name": "Red's Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "reds-wings.png"
+    },
+    {
+      "id": "frost-helmet",
+      "name": "Frost Helmet",
+      "slot": "head",
+      "tags": [
+        "melee",
+        "ranged"
+      ],
+      "icon": "frost-helmet.png"
+    },
+    {
+      "id": "frost-breastplate",
+      "name": "Frost Breastplate",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged"
+      ],
+      "icon": "frost-breastplate.png"
+    },
+    {
+      "id": "frost-leggings",
+      "name": "Frost Leggings",
+      "slot": "legs",
+      "tags": [
+        "melee"
+      ],
+      "icon": "frost-leggings.png"
+    },
+    {
+      "id": "tin-helmet",
+      "name": "Tin Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "tin-helmet.png"
+    },
+    {
+      "id": "tin-chainmail",
+      "name": "Tin Chainmail",
+      "slot": "body",
+      "tags": [],
+      "icon": "tin-chainmail.png"
+    },
+    {
+      "id": "tin-greaves",
+      "name": "Tin Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "tin-greaves.png"
+    },
+    {
+      "id": "lead-helmet",
+      "name": "Lead Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "lead-helmet.png"
+    },
+    {
+      "id": "lead-chainmail",
+      "name": "Lead Chainmail",
+      "slot": "body",
+      "tags": [],
+      "icon": "lead-chainmail.png"
+    },
+    {
+      "id": "lead-greaves",
+      "name": "Lead Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "lead-greaves.png"
+    },
+    {
+      "id": "tungsten-helmet",
+      "name": "Tungsten Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "tungsten-helmet.png"
+    },
+    {
+      "id": "tungsten-chainmail",
+      "name": "Tungsten Chainmail",
+      "slot": "body",
+      "tags": [],
+      "icon": "tungsten-chainmail.png"
+    },
+    {
+      "id": "tungsten-greaves",
+      "name": "Tungsten Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "tungsten-greaves.png"
+    },
+    {
+      "id": "platinum-helmet",
+      "name": "Platinum Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "platinum-helmet.png"
+    },
+    {
+      "id": "platinum-chainmail",
+      "name": "Platinum Chainmail",
+      "slot": "body",
+      "tags": [],
+      "icon": "platinum-chainmail.png"
+    },
+    {
+      "id": "platinum-greaves",
+      "name": "Platinum Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "platinum-greaves.png"
+    },
+    {
+      "id": "tin-watch",
+      "name": "Tin Watch",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "tin-watch.png"
+    },
+    {
+      "id": "tungsten-watch",
+      "name": "Tungsten Watch",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "tungsten-watch.png"
+    },
+    {
+      "id": "platinum-watch",
+      "name": "Platinum Watch",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "platinum-watch.png"
+    },
+    {
+      "id": "wood-helmet",
+      "name": "Wood Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "wood-helmet.png"
+    },
+    {
+      "id": "wood-breastplate",
+      "name": "Wood Breastplate",
+      "slot": "body",
+      "tags": [],
+      "icon": "wood-breastplate.png"
+    },
+    {
+      "id": "wood-greaves",
+      "name": "Wood Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "wood-greaves.png"
+    },
+    {
+      "id": "ebonwood-helmet",
+      "name": "Ebonwood Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "ebonwood-helmet.png"
+    },
+    {
+      "id": "ebonwood-breastplate",
+      "name": "Ebonwood Breastplate",
+      "slot": "body",
+      "tags": [],
+      "icon": "ebonwood-breastplate.png"
+    },
+    {
+      "id": "ebonwood-greaves",
+      "name": "Ebonwood Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "ebonwood-greaves.png"
+    },
+    {
+      "id": "rich-mahogany-helmet",
+      "name": "Rich Mahogany Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "rich-mahogany-helmet.png"
+    },
+    {
+      "id": "rich-mahogany-breastplate",
+      "name": "Rich Mahogany Breastplate",
+      "slot": "body",
+      "tags": [],
+      "icon": "rich-mahogany-breastplate.png"
+    },
+    {
+      "id": "rich-mahogany-greaves",
+      "name": "Rich Mahogany Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "rich-mahogany-greaves.png"
+    },
+    {
+      "id": "pearlwood-helmet",
+      "name": "Pearlwood Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "pearlwood-helmet.png"
+    },
+    {
+      "id": "pearlwood-breastplate",
+      "name": "Pearlwood Breastplate",
+      "slot": "body",
+      "tags": [],
+      "icon": "pearlwood-breastplate.png"
+    },
+    {
+      "id": "pearlwood-greaves",
+      "name": "Pearlwood Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "pearlwood-greaves.png"
+    },
+    {
+      "id": "jetpack",
+      "name": "Jetpack",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "jetpack.png"
+    },
+    {
+      "id": "butterfly-wings",
+      "name": "Butterfly Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "butterfly-wings.png"
+    },
+    {
+      "id": "fairy-wings",
+      "name": "Fairy Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fairy-wings.png"
+    },
+    {
+      "id": "harpy-wings",
+      "name": "Harpy Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "harpy-wings.png"
+    },
+    {
+      "id": "bone-wings",
+      "name": "Bone Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "bone-wings.png"
+    },
+    {
+      "id": "crimson-helmet",
+      "name": "Crimson Helmet",
+      "slot": "head",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "crimson-helmet.png"
+    },
+    {
+      "id": "crimson-scalemail",
+      "name": "Crimson Scalemail",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "crimson-scalemail.png"
+    },
+    {
+      "id": "crimson-greaves",
+      "name": "Crimson Greaves",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "crimson-greaves.png"
+    },
+    {
+      "id": "snow-hood",
+      "name": "Snow Hood",
+      "slot": "head",
+      "tags": [],
+      "icon": "snow-hood.png"
+    },
+    {
+      "id": "snow-coat",
+      "name": "Snow Coat",
+      "slot": "body",
+      "tags": [],
+      "icon": "snow-coat.png"
+    },
+    {
+      "id": "snow-pants",
+      "name": "Snow Pants",
+      "slot": "legs",
+      "tags": [],
+      "icon": "snow-pants.png"
+    },
+    {
+      "id": "flame-wings",
+      "name": "Flame Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "flame-wings.png"
+    },
+    {
+      "id": "frozen-wings",
+      "name": "Frozen Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "frozen-wings.png"
+    },
+    {
+      "id": "spectre-wings",
+      "name": "Spectre Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "spectre-wings.png"
+    },
+    {
+      "id": "discount-card",
+      "name": "Discount Card",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "discount-card.png"
+    },
+    {
+      "id": "lucky-coin",
+      "name": "Lucky Coin",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lucky-coin.png"
+    },
+    {
+      "id": "sandstorm-in-a-bottle",
+      "name": "Sandstorm in a Bottle",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sandstorm-in-a-bottle.png"
+    },
+    {
+      "id": "charm-of-myths",
+      "name": "Charm of Myths",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "charm-of-myths.png"
+    },
+    {
+      "id": "moon-shell",
+      "name": "Moon Shell",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "moon-shell.png"
+    },
+    {
+      "id": "star-veil",
+      "name": "Star Veil",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "star-veil.png"
+    },
+    {
+      "id": "water-walking-boots",
+      "name": "Water Walking Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "water-walking-boots.png"
+    },
+    {
+      "id": "green-cap",
+      "name": "Green Cap",
+      "slot": "head",
+      "tags": [],
+      "icon": "green-cap.png"
+    },
+    {
+      "id": "viking-helmet",
+      "name": "Viking Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "viking-helmet.png"
+    },
+    {
+      "id": "adhesive-bandage",
+      "name": "Adhesive Bandage",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "adhesive-bandage.png"
+    },
+    {
+      "id": "armor-polish",
+      "name": "Armor Polish",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "armor-polish.png"
+    },
+    {
+      "id": "bezoar",
+      "name": "Bezoar",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "bezoar.png"
+    },
+    {
+      "id": "blindfold",
+      "name": "Blindfold",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "blindfold.png"
+    },
+    {
+      "id": "fast-clock",
+      "name": "Fast Clock",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fast-clock.png"
+    },
+    {
+      "id": "megaphone",
+      "name": "Megaphone",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "megaphone.png"
+    },
+    {
+      "id": "nazar",
+      "name": "Nazar",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "nazar.png"
+    },
+    {
+      "id": "vitamins",
+      "name": "Vitamins",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "vitamins.png"
+    },
+    {
+      "id": "trifold-map",
+      "name": "Trifold Map",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "trifold-map.png"
+    },
+    {
+      "id": "cactus-helmet",
+      "name": "Cactus Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "cactus-helmet.png"
+    },
+    {
+      "id": "cactus-breastplate",
+      "name": "Cactus Breastplate",
+      "slot": "body",
+      "tags": [],
+      "icon": "cactus-breastplate.png"
+    },
+    {
+      "id": "cactus-leggings",
+      "name": "Cactus Leggings",
+      "slot": "legs",
+      "tags": [],
+      "icon": "cactus-leggings.png"
+    },
+    {
+      "id": "power-glove",
+      "name": "Power Glove",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "power-glove.png"
+    },
+    {
+      "id": "lightning-boots",
+      "name": "Lightning Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lightning-boots.png"
+    },
+    {
+      "id": "sun-stone",
+      "name": "Sun Stone",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sun-stone.png"
+    },
+    {
+      "id": "moon-stone",
+      "name": "Moon Stone",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "moon-stone.png"
+    },
+    {
+      "id": "armor-bracing",
+      "name": "Armor Bracing",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "armor-bracing.png"
+    },
+    {
+      "id": "medicated-bandage",
+      "name": "Medicated Bandage",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "medicated-bandage.png"
+    },
+    {
+      "id": "the-plan",
+      "name": "The Plan",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "the-plan.png"
+    },
+    {
+      "id": "countercurse-mantra",
+      "name": "Countercurse Mantra",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "countercurse-mantra.png"
+    },
+    {
+      "id": "lava-charm",
+      "name": "Lava Charm",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lava-charm.png"
+    },
+    {
+      "id": "obsidian-water-walking-boots",
+      "name": "Obsidian Water Walking Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "obsidian-water-walking-boots.png"
+    },
+    {
+      "id": "lava-waders",
+      "name": "Lava Waders",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lava-waders.png"
+    },
+    {
+      "id": "shadewood-helmet",
+      "name": "Shadewood Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "shadewood-helmet.png"
+    },
+    {
+      "id": "shadewood-breastplate",
+      "name": "Shadewood Breastplate",
+      "slot": "body",
+      "tags": [],
+      "icon": "shadewood-breastplate.png"
+    },
+    {
+      "id": "shadewood-greaves",
+      "name": "Shadewood Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "shadewood-greaves.png"
+    },
+    {
+      "id": "flying-carpet",
+      "name": "Flying Carpet",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "flying-carpet.png"
+    },
+    {
+      "id": "avenger-emblem",
+      "name": "Avenger Emblem",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "avenger-emblem.png"
+    },
+    {
+      "id": "mechanical-glove",
+      "name": "Mechanical Glove",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "mechanical-glove.png"
+    },
+    {
+      "id": "paladins-shield",
+      "name": "Paladin's Shield",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "paladins-shield.png"
+    },
+    {
+      "id": "steampunk-wings",
+      "name": "Steampunk Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "steampunk-wings.png"
+    },
+    {
+      "id": "ice-skates",
+      "name": "Ice Skates",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "ice-skates.png"
+    },
+    {
+      "id": "climbing-claws",
+      "name": "Climbing Claws",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "climbing-claws.png"
+    },
+    {
+      "id": "ancient-iron-helmet",
+      "name": "Ancient Iron Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "ancient-iron-helmet.png"
+    },
+    {
+      "id": "ancient-gold-helmet",
+      "name": "Ancient Gold Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "ancient-gold-helmet.png"
+    },
+    {
+      "id": "ancient-shadow-helmet",
+      "name": "Ancient Shadow Helmet",
+      "slot": "head",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "ancient-shadow-helmet.png"
+    },
+    {
+      "id": "ancient-shadow-scalemail",
+      "name": "Ancient Shadow Scalemail",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "ancient-shadow-scalemail.png"
+    },
+    {
+      "id": "ancient-shadow-greaves",
+      "name": "Ancient Shadow Greaves",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "ancient-shadow-greaves.png"
+    },
+    {
+      "id": "ancient-necro-helmet",
+      "name": "Ancient Necro Helmet",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "ancient-necro-helmet.png"
+    },
+    {
+      "id": "ancient-cobalt-helmet",
+      "name": "Ancient Cobalt Helmet",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "ancient-cobalt-helmet.png"
+    },
+    {
+      "id": "ancient-cobalt-breastplate",
+      "name": "Ancient Cobalt Breastplate",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "ancient-cobalt-breastplate.png"
+    },
+    {
+      "id": "ancient-cobalt-leggings",
+      "name": "Ancient Cobalt Leggings",
+      "slot": "legs",
+      "tags": [
+        "magic"
+      ],
+      "icon": "ancient-cobalt-leggings.png"
+    },
+    {
+      "id": "black-belt",
+      "name": "Black Belt",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "black-belt.png"
+    },
+    {
+      "id": "shoe-spikes",
+      "name": "Shoe Spikes",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "shoe-spikes.png"
+    },
+    {
+      "id": "tiger-climbing-gear",
+      "name": "Tiger Climbing Gear",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "tiger-climbing-gear.png"
+    },
+    {
+      "id": "tabi",
+      "name": "Tabi",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "tabi.png"
+    },
+    {
+      "id": "pink-snow-hood",
+      "name": "Pink Snow Hood",
+      "slot": "head",
+      "tags": [],
+      "icon": "pink-snow-hood.png"
+    },
+    {
+      "id": "pink-snow-coat",
+      "name": "Pink Snow Coat",
+      "slot": "body",
+      "tags": [],
+      "icon": "pink-snow-coat.png"
+    },
+    {
+      "id": "pink-snow-pants",
+      "name": "Pink Snow Pants",
+      "slot": "legs",
+      "tags": [],
+      "icon": "pink-snow-pants.png"
+    },
+    {
+      "id": "mana-regeneration-band",
+      "name": "Mana Regeneration Band",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "mana-regeneration-band.png"
+    },
+    {
+      "id": "sandstorm-in-a-balloon",
+      "name": "Sandstorm in a Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sandstorm-in-a-balloon.png"
+    },
+    {
+      "id": "master-ninja-gear",
+      "name": "Master Ninja Gear",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "master-ninja-gear.png"
+    },
+    {
+      "id": "blizzard-in-a-bottle",
+      "name": "Blizzard in a Bottle",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "blizzard-in-a-bottle.png"
+    },
+    {
+      "id": "chlorophyte-mask",
+      "name": "Chlorophyte Mask",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "chlorophyte-mask.png"
+    },
+    {
+      "id": "chlorophyte-helmet",
+      "name": "Chlorophyte Helmet",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "chlorophyte-helmet.png"
+    },
+    {
+      "id": "chlorophyte-headgear",
+      "name": "Chlorophyte Headgear",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "chlorophyte-headgear.png"
+    },
+    {
+      "id": "chlorophyte-plate-mail",
+      "name": "Chlorophyte Plate Mail",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "chlorophyte-plate-mail.png"
+    },
+    {
+      "id": "chlorophyte-greaves",
+      "name": "Chlorophyte Greaves",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "chlorophyte-greaves.png"
+    },
+    {
+      "id": "gravity-globe",
+      "name": "Gravity Globe",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "gravity-globe.png"
+    },
+    {
+      "id": "honey-comb",
+      "name": "Honey Comb",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "honey-comb.png"
+    },
+    {
+      "id": "rain-hat",
+      "name": "Rain Hat",
+      "slot": "head",
+      "tags": [],
+      "icon": "rain-hat.png"
+    },
+    {
+      "id": "rain-coat",
+      "name": "Rain Coat",
+      "slot": "body",
+      "tags": [],
+      "icon": "rain-coat.png"
+    },
+    {
+      "id": "pygmy-necklace",
+      "name": "Pygmy Necklace",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "pygmy-necklace.png"
+    },
+    {
+      "id": "tiki-mask",
+      "name": "Tiki Mask",
+      "slot": "head",
+      "tags": [
+        "summon"
+      ],
+      "icon": "tiki-mask.png"
+    },
+    {
+      "id": "tiki-shirt",
+      "name": "Tiki Shirt",
+      "slot": "body",
+      "tags": [
+        "summon"
+      ],
+      "icon": "tiki-shirt.png"
+    },
+    {
+      "id": "tiki-pants",
+      "name": "Tiki Pants",
+      "slot": "legs",
+      "tags": [
+        "summon"
+      ],
+      "icon": "tiki-pants.png"
+    },
+    {
+      "id": "leaf-wings",
+      "name": "Leaf Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "leaf-wings.png"
+    },
+    {
+      "id": "blizzard-in-a-balloon",
+      "name": "Blizzard in a Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "blizzard-in-a-balloon.png"
+    },
+    {
+      "id": "bundle-of-balloons",
+      "name": "Bundle of Balloons",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "bundle-of-balloons.png"
+    },
+    {
+      "id": "bat-wings",
+      "name": "Bat Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "bat-wings.png"
+    },
+    {
+      "id": "hercules-beetle",
+      "name": "Hercules Beetle",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "hercules-beetle.png"
+    },
+    {
+      "id": "palladium-mask",
+      "name": "Palladium Mask",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "palladium-mask.png"
+    },
+    {
+      "id": "palladium-helmet",
+      "name": "Palladium Helmet",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "palladium-helmet.png"
+    },
+    {
+      "id": "palladium-headgear",
+      "name": "Palladium Headgear",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "palladium-headgear.png"
+    },
+    {
+      "id": "palladium-breastplate",
+      "name": "Palladium Breastplate",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "palladium-breastplate.png"
+    },
+    {
+      "id": "palladium-leggings",
+      "name": "Palladium Leggings",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "palladium-leggings.png"
+    },
+    {
+      "id": "orichalcum-mask",
+      "name": "Orichalcum Mask",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "orichalcum-mask.png"
+    },
+    {
+      "id": "orichalcum-helmet",
+      "name": "Orichalcum Helmet",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "orichalcum-helmet.png"
+    },
+    {
+      "id": "orichalcum-headgear",
+      "name": "Orichalcum Headgear",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "orichalcum-headgear.png"
+    },
+    {
+      "id": "orichalcum-breastplate",
+      "name": "Orichalcum Breastplate",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "orichalcum-breastplate.png"
+    },
+    {
+      "id": "orichalcum-leggings",
+      "name": "Orichalcum Leggings",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "orichalcum-leggings.png"
+    },
+    {
+      "id": "titanium-mask",
+      "name": "Titanium Mask",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "titanium-mask.png"
+    },
+    {
+      "id": "titanium-helmet",
+      "name": "Titanium Helmet",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "titanium-helmet.png"
+    },
+    {
+      "id": "titanium-headgear",
+      "name": "Titanium Headgear",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "titanium-headgear.png"
+    },
+    {
+      "id": "titanium-breastplate",
+      "name": "Titanium Breastplate",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "titanium-breastplate.png"
+    },
+    {
+      "id": "titanium-leggings",
+      "name": "Titanium Leggings",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "titanium-leggings.png"
+    },
+    {
+      "id": "bee-cloak",
+      "name": "Bee Cloak",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "bee-cloak.png"
+    },
+    {
+      "id": "eye-of-the-golem",
+      "name": "Eye of the Golem",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "eye-of-the-golem.png"
+    },
+    {
+      "id": "honey-balloon",
+      "name": "Honey Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "honey-balloon.png"
+    },
+    {
+      "id": "blue-horseshoe-balloon",
+      "name": "Blue Horseshoe Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "blue-horseshoe-balloon.png"
+    },
+    {
+      "id": "white-horseshoe-balloon",
+      "name": "White Horseshoe Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "white-horseshoe-balloon.png"
+    },
+    {
+      "id": "yellow-horseshoe-balloon",
+      "name": "Yellow Horseshoe Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "yellow-horseshoe-balloon.png"
+    },
+    {
+      "id": "frozen-turtle-shell",
+      "name": "Frozen Turtle Shell",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "frozen-turtle-shell.png"
+    },
+    {
+      "id": "amethyst-robe",
+      "name": "Amethyst Robe",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "amethyst-robe.png"
+    },
+    {
+      "id": "topaz-robe",
+      "name": "Topaz Robe",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "topaz-robe.png"
+    },
+    {
+      "id": "sapphire-robe",
+      "name": "Sapphire Robe",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "sapphire-robe.png"
+    },
+    {
+      "id": "emerald-robe",
+      "name": "Emerald Robe",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "emerald-robe.png"
+    },
+    {
+      "id": "ruby-robe",
+      "name": "Ruby Robe",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "ruby-robe.png"
+    },
+    {
+      "id": "diamond-robe",
+      "name": "Diamond Robe",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "diamond-robe.png"
+    },
+    {
+      "id": "panic-necklace",
+      "name": "Panic Necklace",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "panic-necklace.png"
+    },
+    {
+      "id": "rifle-scope",
+      "name": "Rifle Scope",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "rifle-scope.png"
+    },
+    {
+      "id": "destroyer-emblem",
+      "name": "Destroyer Emblem",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "destroyer-emblem.png"
+    },
+    {
+      "id": "jellyfish-necklace",
+      "name": "Jellyfish Necklace",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "jellyfish-necklace.png"
+    },
+    {
+      "id": "clothier-voodoo-doll",
+      "name": "Clothier Voodoo Doll",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "clothier-voodoo-doll.png"
+    },
+    {
+      "id": "turtle-helmet",
+      "name": "Turtle Helmet",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "turtle-helmet.png"
+    },
+    {
+      "id": "turtle-scale-mail",
+      "name": "Turtle Scale Mail",
+      "slot": "body",
+      "tags": [
+        "melee"
+      ],
+      "icon": "turtle-scale-mail.png"
+    },
+    {
+      "id": "turtle-leggings",
+      "name": "Turtle Leggings",
+      "slot": "legs",
+      "tags": [
+        "melee"
+      ],
+      "icon": "turtle-leggings.png"
+    },
+    {
+      "id": "magic-quiver",
+      "name": "Magic Quiver",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "magic-quiver.png"
+    },
+    {
+      "id": "magma-stone",
+      "name": "Magma Stone",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "magma-stone.png"
+    },
+    {
+      "id": "obsidian-rose",
+      "name": "Obsidian Rose",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "obsidian-rose.png"
+    },
+    {
+      "id": "fire-gauntlet",
+      "name": "Fire Gauntlet",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fire-gauntlet.png"
+    },
+    {
+      "id": "spectre-hood",
+      "name": "Spectre Hood",
+      "slot": "head",
+      "tags": [],
+      "icon": "spectre-hood.png"
+    },
+    {
+      "id": "spectre-robe",
+      "name": "Spectre Robe",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "spectre-robe.png"
+    },
+    {
+      "id": "spectre-pants",
+      "name": "Spectre Pants",
+      "slot": "legs",
+      "tags": [
+        "magic"
+      ],
+      "icon": "spectre-pants.png"
+    },
+    {
+      "id": "bee-wings",
+      "name": "Bee Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "bee-wings.png"
+    },
+    {
+      "id": "shroomite-headgear",
+      "name": "Shroomite Headgear",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "shroomite-headgear.png"
+    },
+    {
+      "id": "shroomite-mask",
+      "name": "Shroomite Mask",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "shroomite-mask.png"
+    },
+    {
+      "id": "shroomite-helmet",
+      "name": "Shroomite Helmet",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "shroomite-helmet.png"
+    },
+    {
+      "id": "shroomite-breastplate",
+      "name": "Shroomite Breastplate",
+      "slot": "body",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "shroomite-breastplate.png"
+    },
+    {
+      "id": "shroomite-leggings",
+      "name": "Shroomite Leggings",
+      "slot": "legs",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "shroomite-leggings.png"
+    },
+    {
+      "id": "sweetheart-necklace",
+      "name": "Sweetheart Necklace",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sweetheart-necklace.png"
+    },
+    {
+      "id": "flurry-boots",
+      "name": "Flurry Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "flurry-boots.png"
+    },
+    {
+      "id": "d-towns-wings",
+      "name": "D-Town's Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "d-towns-wings.png"
+    },
+    {
+      "id": "wills-wings",
+      "name": "Will's Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "wills-wings.png"
+    },
+    {
+      "id": "crownos-wings",
+      "name": "Crowno's Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "crownos-wings.png"
+    },
+    {
+      "id": "cenxs-wings",
+      "name": "Cenx's Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "cenxs-wings.png"
+    },
+    {
+      "id": "magic-cuffs",
+      "name": "Magic Cuffs",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "magic-cuffs.png"
+    },
+    {
+      "id": "ankh-charm",
+      "name": "Ankh Charm",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "ankh-charm.png"
+    },
+    {
+      "id": "ankh-shield",
+      "name": "Ankh Shield",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "ankh-shield.png"
+    },
+    {
+      "id": "fart-in-a-jar",
+      "name": "Fart in a Jar",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fart-in-a-jar.png"
+    },
+    {
+      "id": "pumpkin-helmet",
+      "name": "Pumpkin Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "pumpkin-helmet.png"
+    },
+    {
+      "id": "pumpkin-breastplate",
+      "name": "Pumpkin Breastplate",
+      "slot": "body",
+      "tags": [],
+      "icon": "pumpkin-breastplate.png"
+    },
+    {
+      "id": "pumpkin-leggings",
+      "name": "Pumpkin Leggings",
+      "slot": "legs",
+      "tags": [],
+      "icon": "pumpkin-leggings.png"
+    },
+    {
+      "id": "tattered-fairy-wings",
+      "name": "Tattered Fairy Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "tattered-fairy-wings.png"
+    },
+    {
+      "id": "spooky-wings",
+      "name": "Spooky Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "spooky-wings.png"
+    },
+    {
+      "id": "spooky-helmet",
+      "name": "Spooky Helmet",
+      "slot": "head",
+      "tags": [
+        "summon"
+      ],
+      "icon": "spooky-helmet.png"
+    },
+    {
+      "id": "spooky-breastplate",
+      "name": "Spooky Breastplate",
+      "slot": "body",
+      "tags": [
+        "summon"
+      ],
+      "icon": "spooky-breastplate.png"
+    },
+    {
+      "id": "spooky-leggings",
+      "name": "Spooky Leggings",
+      "slot": "legs",
+      "tags": [
+        "summon"
+      ],
+      "icon": "spooky-leggings.png"
+    },
+    {
+      "id": "necromantic-scroll",
+      "name": "Necromantic Scroll",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "necromantic-scroll.png"
+    },
+    {
+      "id": "sniper-scope",
+      "name": "Sniper Scope",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sniper-scope.png"
+    },
+    {
+      "id": "jellyfish-diving-gear",
+      "name": "Jellyfish Diving Gear",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "jellyfish-diving-gear.png"
+    },
+    {
+      "id": "arctic-diving-gear",
+      "name": "Arctic Diving Gear",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "arctic-diving-gear.png"
+    },
+    {
+      "id": "frostspark-boots",
+      "name": "Frostspark Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "frostspark-boots.png"
+    },
+    {
+      "id": "fart-in-a-balloon",
+      "name": "Fart in a Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fart-in-a-balloon.png"
+    },
+    {
+      "id": "papyrus-scarab",
+      "name": "Papyrus Scarab",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "papyrus-scarab.png"
+    },
+    {
+      "id": "celestial-stone",
+      "name": "Celestial Stone",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "celestial-stone.png"
+    },
+    {
+      "id": "hoverboard",
+      "name": "Hoverboard",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "hoverboard.png"
+    },
+    {
+      "id": "festive-wings",
+      "name": "Festive Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "festive-wings.png"
+    },
+    {
+      "id": "hand-warmer",
+      "name": "Hand Warmer",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "hand-warmer.png"
+    },
+    {
+      "id": "toolbox",
+      "name": "Toolbox",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "toolbox.png"
+    },
+    {
+      "id": "spectre-mask",
+      "name": "Spectre Mask",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "spectre-mask.png"
+    },
+    {
+      "id": "beetle-helmet",
+      "name": "Beetle Helmet",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "beetle-helmet.png"
+    },
+    {
+      "id": "beetle-scale-mail",
+      "name": "Beetle Scale Mail",
+      "slot": "body",
+      "tags": [
+        "melee"
+      ],
+      "icon": "beetle-scale-mail.png"
+    },
+    {
+      "id": "beetle-shell",
+      "name": "Beetle Shell",
+      "slot": "body",
+      "tags": [
+        "melee"
+      ],
+      "icon": "beetle-shell.png"
+    },
+    {
+      "id": "beetle-leggings",
+      "name": "Beetle Leggings",
+      "slot": "legs",
+      "tags": [
+        "melee"
+      ],
+      "icon": "beetle-leggings.png"
+    },
+    {
+      "id": "brick-layer",
+      "name": "Brick Layer",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "brick-layer.png"
+    },
+    {
+      "id": "extendo-grip",
+      "name": "Extendo Grip",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "extendo-grip.png"
+    },
+    {
+      "id": "paint-sprayer",
+      "name": "Paint Sprayer",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "paint-sprayer.png"
+    },
+    {
+      "id": "portable-cement-mixer",
+      "name": "Portable Cement Mixer",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "portable-cement-mixer.png"
+    },
+    {
+      "id": "celestial-magnet",
+      "name": "Celestial Magnet",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "celestial-magnet.png"
+    },
+    {
+      "id": "celestial-emblem",
+      "name": "Celestial Emblem",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "celestial-emblem.png"
+    },
+    {
+      "id": "celestial-cuffs",
+      "name": "Celestial Cuffs",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "celestial-cuffs.png"
+    },
+    {
+      "id": "magic-hat",
+      "name": "Magic Hat",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "magic-hat.png"
+    },
+    {
+      "id": "gi",
+      "name": "Gi",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "gi.png"
+    },
+    {
+      "id": "mystic-robe",
+      "name": "Mystic Robe",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "mystic-robe.png"
+    },
+    {
+      "id": "beetle-wings",
+      "name": "Beetle Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "beetle-wings.png"
+    },
+    {
+      "id": "bee-headgear",
+      "name": "Bee Headgear",
+      "slot": "head",
+      "tags": [
+        "summon"
+      ],
+      "icon": "bee-headgear.png"
+    },
+    {
+      "id": "bee-breastplate",
+      "name": "Bee Breastplate",
+      "slot": "body",
+      "tags": [
+        "summon"
+      ],
+      "icon": "bee-breastplate.png"
+    },
+    {
+      "id": "bee-greaves",
+      "name": "Bee Greaves",
+      "slot": "legs",
+      "tags": [
+        "summon"
+      ],
+      "icon": "bee-greaves.png"
+    },
+    {
+      "id": "angler-hat",
+      "name": "Angler Hat",
+      "slot": "head",
+      "tags": [],
+      "icon": "angler-hat.png"
+    },
+    {
+      "id": "angler-vest",
+      "name": "Angler Vest",
+      "slot": "body",
+      "tags": [],
+      "icon": "angler-vest.png"
+    },
+    {
+      "id": "angler-pants",
+      "name": "Angler Pants",
+      "slot": "legs",
+      "tags": [],
+      "icon": "angler-pants.png"
+    },
+    {
+      "id": "spider-mask",
+      "name": "Spider Mask",
+      "slot": "head",
+      "tags": [
+        "summon"
+      ],
+      "icon": "spider-mask.png"
+    },
+    {
+      "id": "spider-breastplate",
+      "name": "Spider Breastplate",
+      "slot": "body",
+      "tags": [
+        "summon"
+      ],
+      "icon": "spider-breastplate.png"
+    },
+    {
+      "id": "spider-greaves",
+      "name": "Spider Greaves",
+      "slot": "legs",
+      "tags": [
+        "summon"
+      ],
+      "icon": "spider-greaves.png"
+    },
+    {
+      "id": "high-test-fishing-line",
+      "name": "High Test Fishing Line",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "high-test-fishing-line.png"
+    },
+    {
+      "id": "angler-earring",
+      "name": "Angler Earring",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "angler-earring.png"
+    },
+    {
+      "id": "tackle-box",
+      "name": "Tackle Box",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "tackle-box.png"
+    },
+    {
+      "id": "frog-leg",
+      "name": "Frog Leg",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "frog-leg.png"
+    },
+    {
+      "id": "fin-wings",
+      "name": "Fin Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fin-wings.png"
+    },
+    {
+      "id": "boreal-wood-helmet",
+      "name": "Boreal Wood Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "boreal-wood-helmet.png"
+    },
+    {
+      "id": "boreal-wood-breastplate",
+      "name": "Boreal Wood Breastplate",
+      "slot": "body",
+      "tags": [],
+      "icon": "boreal-wood-breastplate.png"
+    },
+    {
+      "id": "boreal-wood-greaves",
+      "name": "Boreal Wood Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "boreal-wood-greaves.png"
+    },
+    {
+      "id": "palm-wood-helmet",
+      "name": "Palm Wood Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "palm-wood-helmet.png"
+    },
+    {
+      "id": "palm-wood-breastplate",
+      "name": "Palm Wood Breastplate",
+      "slot": "body",
+      "tags": [],
+      "icon": "palm-wood-breastplate.png"
+    },
+    {
+      "id": "palm-wood-greaves",
+      "name": "Palm Wood Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "palm-wood-greaves.png"
+    },
+    {
+      "id": "fishron-wings",
+      "name": "Fishron Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fishron-wings.png"
+    },
+    {
+      "id": "vortex-helmet",
+      "name": "Vortex Helmet",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "vortex-helmet.png"
+    },
+    {
+      "id": "vortex-breastplate",
+      "name": "Vortex Breastplate",
+      "slot": "body",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "vortex-breastplate.png"
+    },
+    {
+      "id": "vortex-leggings",
+      "name": "Vortex Leggings",
+      "slot": "legs",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "vortex-leggings.png"
+    },
+    {
+      "id": "nebula-helmet",
+      "name": "Nebula Helmet",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "nebula-helmet.png"
+    },
+    {
+      "id": "nebula-breastplate",
+      "name": "Nebula Breastplate",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "nebula-breastplate.png"
+    },
+    {
+      "id": "nebula-leggings",
+      "name": "Nebula Leggings",
+      "slot": "legs",
+      "tags": [
+        "magic"
+      ],
+      "icon": "nebula-leggings.png"
+    },
+    {
+      "id": "solar-flare-helmet",
+      "name": "Solar Flare Helmet",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "solar-flare-helmet.png"
+    },
+    {
+      "id": "solar-flare-breastplate",
+      "name": "Solar Flare Breastplate",
+      "slot": "body",
+      "tags": [
+        "melee"
+      ],
+      "icon": "solar-flare-breastplate.png"
+    },
+    {
+      "id": "solar-flare-leggings",
+      "name": "Solar Flare Leggings",
+      "slot": "legs",
+      "tags": [
+        "melee"
+      ],
+      "icon": "solar-flare-leggings.png"
+    },
+    {
+      "id": "mothron-wings",
+      "name": "Mothron Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "mothron-wings.png"
+    },
+    {
+      "id": "mechanical-ruler",
+      "name": "Mechanical Ruler",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "mechanical-ruler.png"
+    },
+    {
+      "id": "summoner-emblem",
+      "name": "Summoner Emblem",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "summoner-emblem.png"
+    },
+    {
+      "id": "putrid-scent",
+      "name": "Putrid Scent",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "putrid-scent.png"
+    },
+    {
+      "id": "flesh-knuckles",
+      "name": "Flesh Knuckles",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "flesh-knuckles.png"
+    },
+    {
+      "id": "flower-boots",
+      "name": "Flower Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "flower-boots.png"
+    },
+    {
+      "id": "gold-ring",
+      "name": "Gold Ring",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "gold-ring.png"
+    },
+    {
+      "id": "coin-ring",
+      "name": "Coin Ring",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "coin-ring.png"
+    },
+    {
+      "id": "greedy-ring",
+      "name": "Greedy Ring",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "greedy-ring.png"
+    },
+    {
+      "id": "fish-finder",
+      "name": "Fish Finder",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fish-finder.png"
+    },
+    {
+      "id": "weather-radio",
+      "name": "Weather Radio",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "weather-radio.png"
+    },
+    {
+      "id": "architect-gizmo-pack",
+      "name": "Architect Gizmo Pack",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "architect-gizmo-pack.png"
+    },
+    {
+      "id": "guide-to-plant-fiber-cordage",
+      "name": "Guide to Plant Fiber Cordage",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "guide-to-plant-fiber-cordage.png"
+    },
+    {
+      "id": "radar",
+      "name": "Radar",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "radar.png"
+    },
+    {
+      "id": "royal-gel",
+      "name": "Royal Gel",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "royal-gel.png"
+    },
+    {
+      "id": "tally-counter",
+      "name": "Tally Counter",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "tally-counter.png"
+    },
+    {
+      "id": "sextant",
+      "name": "Sextant",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sextant.png"
+    },
+    {
+      "id": "shield-of-cthulhu",
+      "name": "Shield of Cthulhu",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "shield-of-cthulhu.png"
+    },
+    {
+      "id": "stopwatch",
+      "name": "Stopwatch",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "stopwatch.png"
+    },
+    {
+      "id": "metal-detector",
+      "name": "Metal Detector",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "metal-detector.png"
+    },
+    {
+      "id": "night-vision-helmet",
+      "name": "Night Vision Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "night-vision-helmet.png"
+    },
+    {
+      "id": "celestial-shell",
+      "name": "Celestial Shell",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "celestial-shell.png"
+    },
+    {
+      "id": "lifeform-analyzer",
+      "name": "Lifeform Analyzer",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lifeform-analyzer.png"
+    },
+    {
+      "id": "dps-meter",
+      "name": "DPS Meter",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "dps-meter.png"
+    },
+    {
+      "id": "fishermans-pocket-guide",
+      "name": "Fisherman's Pocket Guide",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fishermans-pocket-guide.png"
+    },
+    {
+      "id": "goblin-tech",
+      "name": "Goblin Tech",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "goblin-tech.png"
+    },
+    {
+      "id": "r-e-k-3000",
+      "name": "R.E.K. 3000",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "r-e-k-3000.png"
+    },
+    {
+      "id": "pda",
+      "name": "PDA",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "pda.png"
+    },
+    {
+      "id": "gladiator-helmet",
+      "name": "Gladiator Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "gladiator-helmet.png"
+    },
+    {
+      "id": "gladiator-breastplate",
+      "name": "Gladiator Breastplate",
+      "slot": "body",
+      "tags": [],
+      "icon": "gladiator-breastplate.png"
+    },
+    {
+      "id": "gladiator-leggings",
+      "name": "Gladiator Leggings",
+      "slot": "legs",
+      "tags": [],
+      "icon": "gladiator-leggings.png"
+    },
+    {
+      "id": "sailfish-boots",
+      "name": "Sailfish Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sailfish-boots.png"
+    },
+    {
+      "id": "tsunami-in-a-bottle",
+      "name": "Tsunami in a Bottle",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "tsunami-in-a-bottle.png"
+    },
+    {
+      "id": "shark-tooth-necklace",
+      "name": "Shark Tooth Necklace",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "shark-tooth-necklace.png"
+    },
+    {
+      "id": "brain-of-confusion",
+      "name": "Brain of Confusion",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "brain-of-confusion.png"
+    },
+    {
+      "id": "worm-scarf",
+      "name": "Worm Scarf",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "worm-scarf.png"
+    },
+    {
+      "id": "balloon-pufferfish",
+      "name": "Balloon Pufferfish",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "balloon-pufferfish.png"
+    },
+    {
+      "id": "lazures-barrier-platform",
+      "name": "Lazure's Barrier Platform",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lazures-barrier-platform.png"
+    },
+    {
+      "id": "sharkron-balloon",
+      "name": "Sharkron Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sharkron-balloon.png"
+    },
+    {
+      "id": "bone-glove",
+      "name": "Bone Glove",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "bone-glove.png"
+    },
+    {
+      "id": "green-horseshoe-balloon",
+      "name": "Green Horseshoe Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "green-horseshoe-balloon.png"
+    },
+    {
+      "id": "amber-horseshoe-balloon",
+      "name": "Amber Horseshoe Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "amber-horseshoe-balloon.png"
+    },
+    {
+      "id": "pink-horseshoe-balloon",
+      "name": "Pink Horseshoe Balloon",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "pink-horseshoe-balloon.png"
+    },
+    {
+      "id": "obsidian-outlaw-hat",
+      "name": "Obsidian Outlaw Hat",
+      "slot": "head",
+      "tags": [
+        "summon"
+      ],
+      "icon": "obsidian-outlaw-hat.png"
+    },
+    {
+      "id": "obsidian-longcoat",
+      "name": "Obsidian Longcoat",
+      "slot": "body",
+      "tags": [
+        "summon"
+      ],
+      "icon": "obsidian-longcoat.png"
+    },
+    {
+      "id": "obsidian-pants",
+      "name": "Obsidian Pants",
+      "slot": "legs",
+      "tags": [
+        "summon"
+      ],
+      "icon": "obsidian-pants.png"
+    },
+    {
+      "id": "red-string",
+      "name": "Red String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "red-string.png"
+    },
+    {
+      "id": "orange-string",
+      "name": "Orange String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "orange-string.png"
+    },
+    {
+      "id": "yellow-string",
+      "name": "Yellow String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "yellow-string.png"
+    },
+    {
+      "id": "lime-string",
+      "name": "Lime String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lime-string.png"
+    },
+    {
+      "id": "green-string",
+      "name": "Green String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "green-string.png"
+    },
+    {
+      "id": "teal-string",
+      "name": "Teal String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "teal-string.png"
+    },
+    {
+      "id": "cyan-string",
+      "name": "Cyan String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "cyan-string.png"
+    },
+    {
+      "id": "sky-blue-string",
+      "name": "Sky Blue String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sky-blue-string.png"
+    },
+    {
+      "id": "blue-string",
+      "name": "Blue String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "blue-string.png"
+    },
+    {
+      "id": "purple-string",
+      "name": "Purple String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "purple-string.png"
+    },
+    {
+      "id": "violet-string",
+      "name": "Violet String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "violet-string.png"
+    },
+    {
+      "id": "pink-string",
+      "name": "Pink String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "pink-string.png"
+    },
+    {
+      "id": "brown-string",
+      "name": "Brown String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "brown-string.png"
+    },
+    {
+      "id": "white-string",
+      "name": "White String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "white-string.png"
+    },
+    {
+      "id": "rainbow-string",
+      "name": "Rainbow String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "rainbow-string.png"
+    },
+    {
+      "id": "black-string",
+      "name": "Black String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "black-string.png"
+    },
+    {
+      "id": "black-counterweight",
+      "name": "Black Counterweight",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "black-counterweight.png"
+    },
+    {
+      "id": "blue-counterweight",
+      "name": "Blue Counterweight",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "blue-counterweight.png"
+    },
+    {
+      "id": "green-counterweight",
+      "name": "Green Counterweight",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "green-counterweight.png"
+    },
+    {
+      "id": "purple-counterweight",
+      "name": "Purple Counterweight",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "purple-counterweight.png"
+    },
+    {
+      "id": "red-counterweight",
+      "name": "Red Counterweight",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "red-counterweight.png"
+    },
+    {
+      "id": "yellow-counterweight",
+      "name": "Yellow Counterweight",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "yellow-counterweight.png"
+    },
+    {
+      "id": "hive-pack",
+      "name": "Hive Pack",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "hive-pack.png"
+    },
+    {
+      "id": "yoyo-glove",
+      "name": "Yoyo Glove",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "yoyo-glove.png"
+    },
+    {
+      "id": "spore-sac",
+      "name": "Spore Sac",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "spore-sac.png"
+    },
+    {
+      "id": "shiny-stone",
+      "name": "Shiny Stone",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "shiny-stone.png"
+    },
+    {
+      "id": "yoyo-bag",
+      "name": "Yoyo Bag",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "yoyo-bag.png"
+    },
+    {
+      "id": "fossil-helmet",
+      "name": "Fossil Helmet",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "fossil-helmet.png"
+    },
+    {
+      "id": "fossil-plate",
+      "name": "Fossil Plate",
+      "slot": "body",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "fossil-plate.png"
+    },
+    {
+      "id": "fossil-greaves",
+      "name": "Fossil Greaves",
+      "slot": "legs",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "fossil-greaves.png"
+    },
+    {
+      "id": "stardust-helmet",
+      "name": "Stardust Helmet",
+      "slot": "head",
+      "tags": [
+        "summon"
+      ],
+      "icon": "stardust-helmet.png"
+    },
+    {
+      "id": "stardust-plate",
+      "name": "Stardust Plate",
+      "slot": "body",
+      "tags": [
+        "summon"
+      ],
+      "icon": "stardust-plate.png"
+    },
+    {
+      "id": "stardust-leggings",
+      "name": "Stardust Leggings",
+      "slot": "legs",
+      "tags": [
+        "summon"
+      ],
+      "icon": "stardust-leggings.png"
+    },
+    {
+      "id": "solar-wings",
+      "name": "Solar Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "solar-wings.png"
+    },
+    {
+      "id": "vortex-booster",
+      "name": "Vortex Booster",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "vortex-booster.png"
+    },
+    {
+      "id": "nebula-mantle",
+      "name": "Nebula Mantle",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "nebula-mantle.png"
+    },
+    {
+      "id": "stardust-wings",
+      "name": "Stardust Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "stardust-wings.png"
+    },
+    {
+      "id": "yoraiz0rs-spell",
+      "name": "Yoraiz0r's Spell",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "yoraiz0rs-spell.gif"
+    },
+    {
+      "id": "jims-wings",
+      "name": "Jim's Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "jims-wings.png"
+    },
+    {
+      "id": "skiphs-paws",
+      "name": "Skiphs' Paws",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "skiphs-paws.png"
+    },
+    {
+      "id": "lokis-wings",
+      "name": "Loki's Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lokis-wings.png"
+    },
+    {
+      "id": "mechanical-lens",
+      "name": "Mechanical Lens",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "mechanical-lens.png"
+    },
+    {
+      "id": "presserator",
+      "name": "Presserator",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "presserator.png"
+    },
+    {
+      "id": "angler-tackle-bag",
+      "name": "Angler Tackle Bag",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "angler-tackle-bag.png"
+    },
+    {
+      "id": "djinns-curse",
+      "name": "Djinn's Curse",
+      "slot": "legs",
+      "tags": [],
+      "icon": "djinns-curse.png"
+    },
+    {
+      "id": "forbidden-mask",
+      "name": "Forbidden Mask",
+      "slot": "head",
+      "tags": [
+        "magic",
+        "summon"
+      ],
+      "icon": "forbidden-mask.png"
+    },
+    {
+      "id": "forbidden-robes",
+      "name": "Forbidden Robes",
+      "slot": "body",
+      "tags": [
+        "magic",
+        "summon"
+      ],
+      "icon": "forbidden-robes.png"
+    },
+    {
+      "id": "forbidden-treads",
+      "name": "Forbidden Treads",
+      "slot": "legs",
+      "tags": [
+        "magic",
+        "summon"
+      ],
+      "icon": "forbidden-treads.png"
+    },
+    {
+      "id": "pocket-mirror",
+      "name": "Pocket Mirror",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "pocket-mirror.png"
+    },
+    {
+      "id": "apprentices-hat",
+      "name": "Apprentice's Hat",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "apprentices-hat.png"
+    },
+    {
+      "id": "apprentices-robe",
+      "name": "Apprentice's Robe",
+      "slot": "body",
+      "tags": [
+        "magic",
+        "summon"
+      ],
+      "icon": "apprentices-robe.png"
+    },
+    {
+      "id": "apprentices-trousers",
+      "name": "Apprentice's Trousers",
+      "slot": "legs",
+      "tags": [
+        "magic",
+        "summon"
+      ],
+      "icon": "apprentices-trousers.png"
+    },
+    {
+      "id": "squires-great-helm",
+      "name": "Squire's Great Helm",
+      "slot": "head",
+      "tags": [],
+      "icon": "squires-great-helm.png"
+    },
+    {
+      "id": "squires-plating",
+      "name": "Squire's Plating",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "summon"
+      ],
+      "icon": "squires-plating.png"
+    },
+    {
+      "id": "squires-greaves",
+      "name": "Squire's Greaves",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "summon"
+      ],
+      "icon": "squires-greaves.png"
+    },
+    {
+      "id": "huntresss-wig",
+      "name": "Huntress's Wig",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "huntresss-wig.png"
+    },
+    {
+      "id": "huntresss-jerkin",
+      "name": "Huntress's Jerkin",
+      "slot": "body",
+      "tags": [
+        "ranged",
+        "summon"
+      ],
+      "icon": "huntresss-jerkin.png"
+    },
+    {
+      "id": "huntresss-pants",
+      "name": "Huntress's Pants",
+      "slot": "legs",
+      "tags": [
+        "summon"
+      ],
+      "icon": "huntresss-pants.png"
+    },
+    {
+      "id": "monks-bushy-brow-bald-cap",
+      "name": "Monk's Bushy Brow Bald Cap",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "monks-bushy-brow-bald-cap.png"
+    },
+    {
+      "id": "monks-shirt",
+      "name": "Monk's Shirt",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "summon"
+      ],
+      "icon": "monks-shirt.png"
+    },
+    {
+      "id": "monks-pants",
+      "name": "Monk's Pants",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "summon"
+      ],
+      "icon": "monks-pants.png"
+    },
+    {
+      "id": "apprentices-scarf",
+      "name": "Apprentice's Scarf",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "apprentices-scarf.png"
+    },
+    {
+      "id": "squires-shield",
+      "name": "Squire's Shield",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "squires-shield.png"
+    },
+    {
+      "id": "huntresss-buckler",
+      "name": "Huntress's Buckler",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "huntresss-buckler.png"
+    },
+    {
+      "id": "monks-belt",
+      "name": "Monk's Belt",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "monks-belt.png"
+    },
+    {
+      "id": "valhalla-knights-helm",
+      "name": "Valhalla Knight's Helm",
+      "slot": "head",
+      "tags": [
+        "melee",
+        "summon"
+      ],
+      "icon": "valhalla-knights-helm.png"
+    },
+    {
+      "id": "valhalla-knights-breastplate",
+      "name": "Valhalla Knight's Breastplate",
+      "slot": "body",
+      "tags": [
+        "summon"
+      ],
+      "icon": "valhalla-knights-breastplate.png"
+    },
+    {
+      "id": "valhalla-knights-greaves",
+      "name": "Valhalla Knight's Greaves",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "summon"
+      ],
+      "icon": "valhalla-knights-greaves.png"
+    },
+    {
+      "id": "dark-artists-hat",
+      "name": "Dark Artist's Hat",
+      "slot": "head",
+      "tags": [
+        "magic",
+        "summon"
+      ],
+      "icon": "dark-artists-hat.png"
+    },
+    {
+      "id": "dark-artists-robes",
+      "name": "Dark Artist's Robes",
+      "slot": "body",
+      "tags": [
+        "magic",
+        "summon"
+      ],
+      "icon": "dark-artists-robes.png"
+    },
+    {
+      "id": "dark-artists-leggings",
+      "name": "Dark Artist's Leggings",
+      "slot": "legs",
+      "tags": [
+        "magic",
+        "summon"
+      ],
+      "icon": "dark-artists-leggings.png"
+    },
+    {
+      "id": "red-riding-hood",
+      "name": "Red Riding Hood",
+      "slot": "head",
+      "tags": [
+        "ranged",
+        "summon"
+      ],
+      "icon": "red-riding-hood.png"
+    },
+    {
+      "id": "red-riding-dress",
+      "name": "Red Riding Dress",
+      "slot": "body",
+      "tags": [
+        "ranged",
+        "summon"
+      ],
+      "icon": "red-riding-dress.png"
+    },
+    {
+      "id": "red-riding-leggings",
+      "name": "Red Riding Leggings",
+      "slot": "legs",
+      "tags": [
+        "ranged",
+        "summon"
+      ],
+      "icon": "red-riding-leggings.png"
+    },
+    {
+      "id": "shinobi-infiltrators-helmet",
+      "name": "Shinobi Infiltrator's Helmet",
+      "slot": "head",
+      "tags": [
+        "melee",
+        "summon"
+      ],
+      "icon": "shinobi-infiltrators-helmet.png"
+    },
+    {
+      "id": "shinobi-infiltrators-torso",
+      "name": "Shinobi Infiltrator's Torso",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "summon"
+      ],
+      "icon": "shinobi-infiltrators-torso.png"
+    },
+    {
+      "id": "shinobi-infiltrators-pants",
+      "name": "Shinobi Infiltrator's Pants",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "summon"
+      ],
+      "icon": "shinobi-infiltrators-pants.png"
+    },
+    {
+      "id": "betsys-wings",
+      "name": "Betsy's Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "betsys-wings.png"
+    },
+    {
+      "id": "arkhalis-lightwings",
+      "name": "Arkhalis' Lightwings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "arkhalis-lightwings.png"
+    },
+    {
+      "id": "leinfors-prehensile-cloak",
+      "name": "Leinfors' Prehensile Cloak",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "leinfors-prehensile-cloak.png"
+    },
+    {
+      "id": "golf-ball",
+      "name": "Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "golf-ball.png"
+    },
+    {
+      "id": "amphibian-boots",
+      "name": "Amphibian Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "amphibian-boots.png"
+    },
+    {
+      "id": "arcane-flower",
+      "name": "Arcane Flower",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "arcane-flower.png"
+    },
+    {
+      "id": "berserkers-glove",
+      "name": "Berserker's Glove",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "berserkers-glove.png"
+    },
+    {
+      "id": "fairy-boots",
+      "name": "Fairy Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fairy-boots.png"
+    },
+    {
+      "id": "frog-flipper",
+      "name": "Frog Flipper",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "frog-flipper.png"
+    },
+    {
+      "id": "frog-gear",
+      "name": "Frog Gear",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "frog-gear.png"
+    },
+    {
+      "id": "frog-webbing",
+      "name": "Frog Webbing",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "frog-webbing.png"
+    },
+    {
+      "id": "frozen-shield",
+      "name": "Frozen Shield",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "frozen-shield.png"
+    },
+    {
+      "id": "hero-shield",
+      "name": "Hero Shield",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "hero-shield.png"
+    },
+    {
+      "id": "magma-skull",
+      "name": "Magma Skull",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "magma-skull.png"
+    },
+    {
+      "id": "magnet-flower",
+      "name": "Magnet Flower",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "magnet-flower.png"
+    },
+    {
+      "id": "mana-cloak",
+      "name": "Mana Cloak",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "mana-cloak.png"
+    },
+    {
+      "id": "molten-quiver",
+      "name": "Molten Quiver",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "molten-quiver.png"
+    },
+    {
+      "id": "molten-skull-rose",
+      "name": "Molten Skull Rose",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "molten-skull-rose.png"
+    },
+    {
+      "id": "obsidian-skull-rose",
+      "name": "Obsidian Skull Rose",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "obsidian-skull-rose.png"
+    },
+    {
+      "id": "recon-scope",
+      "name": "Recon Scope",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "recon-scope.png"
+    },
+    {
+      "id": "stalkers-quiver",
+      "name": "Stalker's Quiver",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "stalkers-quiver.png"
+    },
+    {
+      "id": "stinger-necklace",
+      "name": "Stinger Necklace",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "stinger-necklace.png"
+    },
+    {
+      "id": "ultrabright-helmet",
+      "name": "Ultrabright Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "ultrabright-helmet.png"
+    },
+    {
+      "id": "molten-charm",
+      "name": "Molten Charm",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "molten-charm.png"
+    },
+    {
+      "id": "dunerider-boots",
+      "name": "Dunerider Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "dunerider-boots.png"
+    },
+    {
+      "id": "ancient-chisel",
+      "name": "Ancient Chisel",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "ancient-chisel.png"
+    },
+    {
+      "id": "black-golf-ball",
+      "name": "Black Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "black-golf-ball.png"
+    },
+    {
+      "id": "blue-golf-ball",
+      "name": "Blue Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "blue-golf-ball.png"
+    },
+    {
+      "id": "brown-golf-ball",
+      "name": "Brown Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "brown-golf-ball.png"
+    },
+    {
+      "id": "cyan-golf-ball",
+      "name": "Cyan Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "cyan-golf-ball.png"
+    },
+    {
+      "id": "green-golf-ball",
+      "name": "Green Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "green-golf-ball.png"
+    },
+    {
+      "id": "lime-golf-ball",
+      "name": "Lime Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lime-golf-ball.png"
+    },
+    {
+      "id": "orange-golf-ball",
+      "name": "Orange Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "orange-golf-ball.png"
+    },
+    {
+      "id": "pink-golf-ball",
+      "name": "Pink Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "pink-golf-ball.png"
+    },
+    {
+      "id": "purple-golf-ball",
+      "name": "Purple Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "purple-golf-ball.png"
+    },
+    {
+      "id": "red-golf-ball",
+      "name": "Red Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "red-golf-ball.png"
+    },
+    {
+      "id": "sky-blue-golf-ball",
+      "name": "Sky Blue Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sky-blue-golf-ball.png"
+    },
+    {
+      "id": "teal-golf-ball",
+      "name": "Teal Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "teal-golf-ball.png"
+    },
+    {
+      "id": "violet-golf-ball",
+      "name": "Violet Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "violet-golf-ball.png"
+    },
+    {
+      "id": "yellow-golf-ball",
+      "name": "Yellow Golf Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "yellow-golf-ball.png"
+    },
+    {
+      "id": "amber-robe",
+      "name": "Amber Robe",
+      "slot": "body",
+      "tags": [
+        "magic"
+      ],
+      "icon": "amber-robe.png"
+    },
+    {
+      "id": "step-stool",
+      "name": "Step Stool",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "step-stool.png"
+    },
+    {
+      "id": "inner-tube",
+      "name": "Inner Tube",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "inner-tube.png"
+    },
+    {
+      "id": "spectre-goggles",
+      "name": "Spectre Goggles",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "spectre-goggles.png"
+    },
+    {
+      "id": "ghostars-infinity-eight",
+      "name": "Ghostar's Infinity Eight",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "ghostars-infinity-eight.png"
+    },
+    {
+      "id": "safemans-blanket-cape",
+      "name": "Safeman's Blanket Cape",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "safemans-blanket-cape.png"
+    },
+    {
+      "id": "foodbarbarians-tattered-dragon-wings",
+      "name": "FoodBarbarian's Tattered Dragon Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "foodbarbarians-tattered-dragon-wings.png"
+    },
+    {
+      "id": "grox-the-greats-wings",
+      "name": "Grox The Great's Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "grox-the-greats-wings.png"
+    },
+    {
+      "id": "empress-wings",
+      "name": "Empress Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "empress-wings.png"
+    },
+    {
+      "id": "hallowed-hood",
+      "name": "Hallowed Hood",
+      "slot": "head",
+      "tags": [
+        "summon"
+      ],
+      "icon": "hallowed-hood.png"
+    },
+    {
+      "id": "hellfire-treads",
+      "name": "Hellfire Treads",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "hellfire-treads.png"
+    },
+    {
+      "id": "lavaproof-fishing-hook",
+      "name": "Lavaproof Fishing Hook",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lavaproof-fishing-hook.png"
+    },
+    {
+      "id": "ancient-hallowed-mask",
+      "name": "Ancient Hallowed Mask",
+      "slot": "head",
+      "tags": [
+        "melee"
+      ],
+      "icon": "ancient-hallowed-mask.png"
+    },
+    {
+      "id": "ancient-hallowed-helmet",
+      "name": "Ancient Hallowed Helmet",
+      "slot": "head",
+      "tags": [
+        "ranged"
+      ],
+      "icon": "ancient-hallowed-helmet.png"
+    },
+    {
+      "id": "ancient-hallowed-headgear",
+      "name": "Ancient Hallowed Headgear",
+      "slot": "head",
+      "tags": [
+        "magic"
+      ],
+      "icon": "ancient-hallowed-headgear.png"
+    },
+    {
+      "id": "ancient-hallowed-hood",
+      "name": "Ancient Hallowed Hood",
+      "slot": "head",
+      "tags": [
+        "summon"
+      ],
+      "icon": "ancient-hallowed-hood.png"
+    },
+    {
+      "id": "ancient-hallowed-plate-mail",
+      "name": "Ancient Hallowed Plate Mail",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "ancient-hallowed-plate-mail.png"
+    },
+    {
+      "id": "ancient-hallowed-greaves",
+      "name": "Ancient Hallowed Greaves",
+      "slot": "legs",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "ancient-hallowed-greaves.png"
+    },
+    {
+      "id": "celestial-starboard",
+      "name": "Celestial Starboard",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "celestial-starboard.png"
+    },
+    {
+      "id": "fledgling-wings",
+      "name": "Fledgling Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fledgling-wings.png"
+    },
+    {
+      "id": "crystal-assassin-hood",
+      "name": "Crystal Assassin Hood",
+      "slot": "head",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic"
+      ],
+      "icon": "crystal-assassin-hood.png"
+    },
+    {
+      "id": "crystal-assassin-shirt",
+      "name": "Crystal Assassin Shirt",
+      "slot": "body",
+      "tags": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon"
+      ],
+      "icon": "crystal-assassin-shirt.png"
+    },
+    {
+      "id": "crystal-assassin-pants",
+      "name": "Crystal Assassin Pants",
+      "slot": "legs",
+      "tags": [
+        "melee"
+      ],
+      "icon": "crystal-assassin-pants.png"
+    },
+    {
+      "id": "volatile-gelatin",
+      "name": "Volatile Gelatin",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "volatile-gelatin.png"
+    },
+    {
+      "id": "soaring-insignia",
+      "name": "Soaring Insignia",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "soaring-insignia.png"
+    },
+    {
+      "id": "terraspark-boots",
+      "name": "Terraspark Boots",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "terraspark-boots.png"
+    },
+    {
+      "id": "moon-lord-legs",
+      "name": "Moon Lord Legs",
+      "slot": "legs",
+      "tags": [],
+      "icon": "moon-lord-legs.png"
+    },
+    {
+      "id": "dead-mans-sweater",
+      "name": "Dead Man's Sweater",
+      "slot": "body",
+      "tags": [],
+      "icon": "dead-mans-sweater.png"
+    },
+    {
+      "id": "treasure-magnet",
+      "name": "Treasure Magnet",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "treasure-magnet.png"
+    },
+    {
+      "id": "lavaproof-tackle-bag",
+      "name": "Lavaproof Tackle Bag",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lavaproof-tackle-bag.png"
+    },
+    {
+      "id": "flinx-fur-coat",
+      "name": "Flinx Fur Coat",
+      "slot": "body",
+      "tags": [
+        "summon"
+      ],
+      "icon": "flinx-fur-coat.png"
+    },
+    {
+      "id": "bone-helm",
+      "name": "Bone Helm",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "bone-helm.png"
+    },
+    {
+      "id": "magiluminescence",
+      "name": "Magiluminescence",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "magiluminescence.png"
+    },
+    {
+      "id": "hand-of-creation",
+      "name": "Hand Of Creation",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "hand-of-creation.png"
+    },
+    {
+      "id": "fishing-bobber",
+      "name": "Fishing Bobber",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fishing-bobber.png"
+    },
+    {
+      "id": "glowing-fishing-bobber",
+      "name": "Glowing Fishing Bobber",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "glowing-fishing-bobber.png"
+    },
+    {
+      "id": "lava-moss-fishing-bobber",
+      "name": "Lava Moss Fishing Bobber",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lava-moss-fishing-bobber.png"
+    },
+    {
+      "id": "krypton-moss-fishing-bobber",
+      "name": "Krypton Moss Fishing Bobber",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "krypton-moss-fishing-bobber.png"
+    },
+    {
+      "id": "xenon-moss-fishing-bobber",
+      "name": "Xenon Moss Fishing Bobber",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "xenon-moss-fishing-bobber.png"
+    },
+    {
+      "id": "argon-moss-fishing-bobber",
+      "name": "Argon Moss Fishing Bobber",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "argon-moss-fishing-bobber.png"
+    },
+    {
+      "id": "neon-moss-fishing-bobber",
+      "name": "Neon Moss Fishing Bobber",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "neon-moss-fishing-bobber.png"
+    },
+    {
+      "id": "helium-moss-fishing-bobber",
+      "name": "Helium Moss Fishing Bobber",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "helium-moss-fishing-bobber.gif"
+    },
+    {
+      "id": "ash-wood-helmet",
+      "name": "Ash Wood Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "ash-wood-helmet.png"
+    },
+    {
+      "id": "ash-wood-breastplate",
+      "name": "Ash Wood Breastplate",
+      "slot": "body",
+      "tags": [],
+      "icon": "ash-wood-breastplate.png"
+    },
+    {
+      "id": "ash-wood-greaves",
+      "name": "Ash Wood Greaves",
+      "slot": "legs",
+      "tags": [],
+      "icon": "ash-wood-greaves.png"
+    },
+    {
+      "id": "bundle-of-horseshoe-balloons",
+      "name": "Bundle of Horseshoe Balloons",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "bundle-of-horseshoe-balloons.png"
+    },
+    {
+      "id": "reflective-shades",
+      "name": "Reflective Shades",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "reflective-shades.png"
+    },
+    {
+      "id": "chromatic-cloak",
+      "name": "Chromatic Cloak",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "chromatic-cloak.png"
+    },
+    {
+      "id": "fpv-goggles",
+      "name": "FPV Goggles",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "fpv-goggles.png"
+    },
+    {
+      "id": "ram-rune",
+      "name": "Ram Rune",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "ram-rune.png"
+    },
+    {
+      "id": "chlorophyte-visor",
+      "name": "Chlorophyte Visor",
+      "slot": "head",
+      "tags": [
+        "summon"
+      ],
+      "icon": "chlorophyte-visor.png"
+    },
+    {
+      "id": "magic-string",
+      "name": "Magic String",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "magic-string.png"
+    },
+    {
+      "id": "magic-yoyo-bag",
+      "name": "Magic Yoyo Bag",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "magic-yoyo-bag.png"
+    },
+    {
+      "id": "stress-ball",
+      "name": "Stress Ball",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "stress-ball.png"
+    },
+    {
+      "id": "strung-counterweight",
+      "name": "Strung Counterweight",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "strung-counterweight.png"
+    },
+    {
+      "id": "chicken-bones-wings",
+      "name": "Chicken Bones' Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "chicken-bones-wings.png"
+    },
+    {
+      "id": "prospector-helmet",
+      "name": "Prospector Helmet",
+      "slot": "head",
+      "tags": [],
+      "icon": "prospector-helmet.png"
+    },
+    {
+      "id": "prospector-shirt",
+      "name": "Prospector Shirt",
+      "slot": "body",
+      "tags": [],
+      "icon": "prospector-shirt.png"
+    },
+    {
+      "id": "prospector-pants",
+      "name": "Prospector Pants",
+      "slot": "legs",
+      "tags": [],
+      "icon": "prospector-pants.png"
+    },
+    {
+      "id": "captain-hat",
+      "name": "Captain Hat",
+      "slot": "head",
+      "tags": [],
+      "icon": "captain-hat.png"
+    },
+    {
+      "id": "captain-vest",
+      "name": "Captain Vest",
+      "slot": "body",
+      "tags": [],
+      "icon": "captain-vest.png"
+    },
+    {
+      "id": "captain-pants",
+      "name": "Captain Pants",
+      "slot": "legs",
+      "tags": [],
+      "icon": "captain-pants.png"
+    },
+    {
+      "id": "chippys-cloak",
+      "name": "Chippy's Cloak",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "chippys-cloak.png"
+    },
+    {
+      "id": "heroicis-wings",
+      "name": "Heroicis' Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "heroicis-wings.png"
+    },
+    {
+      "id": "kazzymodus-wings",
+      "name": "Kazzymodus' Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "kazzymodus-wings.png"
+    },
+    {
+      "id": "lunas-runic-pixie-wings",
+      "name": "Luna's Runic Pixie Wings",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "lunas-runic-pixie-wings.png"
+    },
+    {
+      "id": "silver-bracer",
+      "name": "Silver Bracer",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "silver-bracer.png"
+    },
+    {
+      "id": "snake-band",
+      "name": "Snake Band",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "snake-band.png"
+    },
+    {
+      "id": "mobius-strip",
+      "name": "Mobius Strip",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "mobius-strip.png"
+    },
+    {
+      "id": "wicked-armlet",
+      "name": "Wicked Armlet",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "wicked-armlet.png"
+    },
+    {
+      "id": "razortip",
+      "name": "Razortip",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "razortip.png"
+    },
+    {
+      "id": "ouroboros-ring",
+      "name": "Ouroboros Ring",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "ouroboros-ring.png"
+    },
+    {
+      "id": "twilight-grasp",
+      "name": "Twilight Grasp",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "twilight-grasp.png"
+    },
+    {
+      "id": "poison-barb",
+      "name": "Poison Barb",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "poison-barb.png"
+    },
+    {
+      "id": "harpy-charm",
+      "name": "Harpy Charm",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "harpy-charm.png"
+    },
+    {
+      "id": "snapping-stone",
+      "name": "Snapping Stone",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "snapping-stone.png"
+    },
+    {
+      "id": "chaos-cylinder",
+      "name": "Chaos Cylinder",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "chaos-cylinder.png"
+    },
+    {
+      "id": "chaos-cylinder-full",
+      "name": "Chaos Cylinder (Full)",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "chaos-cylinder-full.png"
+    },
+    {
+      "id": "enchanted-timer",
+      "name": "Enchanted Timer",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "enchanted-timer.png"
+    },
+    {
+      "id": "heavy-sling",
+      "name": "Heavy Sling",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "heavy-sling.png"
+    },
+    {
+      "id": "scouts-sling",
+      "name": "Scout's Sling",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "scouts-sling.png"
+    },
+    {
+      "id": "templars-sling",
+      "name": "Templar's Sling",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "templars-sling.png"
+    },
+    {
+      "id": "royal-guards-harness",
+      "name": "Royal Guard's Harness",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "royal-guards-harness.png"
+    },
+    {
+      "id": "pyroclastic-stone",
+      "name": "Pyroclastic Stone",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "pyroclastic-stone.png"
+    },
+    {
+      "id": "armlet-of-ruin",
+      "name": "Armlet Of Ruin",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "armlet-of-ruin.png"
+    },
+    {
+      "id": "seraph-necklace",
+      "name": "Seraph Necklace",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "seraph-necklace.png"
+    },
+    {
+      "id": "phoenix-quiver",
+      "name": "Phoenix Quiver",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "phoenix-quiver.png"
+    },
+    {
+      "id": "wicked-claws",
+      "name": "Wicked Claws",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "wicked-claws.png"
+    },
+    {
+      "id": "silver-shield",
+      "name": "Silver Shield",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "silver-shield.png"
+    },
+    {
+      "id": "sweet-barb",
+      "name": "Sweet Barb",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "sweet-barb.png"
+    },
+    {
+      "id": "catalyst-band",
+      "name": "Catalyst Band",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "catalyst-band.png"
+    },
+    {
+      "id": "druidic-serpent-cloak",
+      "name": "Druidic Serpent Cloak",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "druidic-serpent-cloak.png"
+    },
+    {
+      "id": "crossed-heart-necklace",
+      "name": "Crossed Heart Necklace",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "crossed-heart-necklace.png"
+    },
+    {
+      "id": "restoration-shield",
+      "name": "Restoration Shield",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "restoration-shield.png"
+    },
+    {
+      "id": "mystic-arts-sash",
+      "name": "Mystic Arts Sash",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "mystic-arts-sash.png"
+    },
+    {
+      "id": "chaos-cylinder-random",
+      "name": "Chaos Cylinder (Random)",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "chaos-cylinder-random.png"
+    },
+    {
+      "id": "chaos-cylinder-simple",
+      "name": "Chaos Cylinder (Simple)",
+      "slot": "accessory",
+      "tags": [],
+      "icon": "chaos-cylinder-simple.png"
+    }
+  ]
+}

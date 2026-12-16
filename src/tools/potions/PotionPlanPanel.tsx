@@ -47,7 +47,15 @@ export function PotionPlanPanel({
                       <ItemSprite id={row.recipe.id} />
                       <span className="potion-compact-copy">
                         <strong>{row.recipe.name}</strong>
-                        <Meter current={row.craftable} total={row.quantity} />
+                        <Meter
+                          current={row.craftable}
+                          total={row.quantity}
+                          decreaseLabel={row.quantity <= 1 ? `Remove ${row.recipe.name}` : `Decrease ${row.recipe.name}`}
+                          increaseLabel={`Add ${row.recipe.name}`}
+                          increaseDisabled={row.quantity >= MAX_QUANTITY}
+                          onDecrease={() => onQuantity(row.recipe.id, row.quantity - 1)}
+                          onIncrease={() => onQuantity(row.recipe.id, row.quantity + 1)}
+                        />
                       </span>
                     </div>
                   </HoverDetail>
@@ -97,12 +105,55 @@ export function PotionPlanPanel({
   );
 }
 
-function Meter({ current, total }: { current: number; total: number }) {
+function Meter({
+  current,
+  total,
+  decreaseLabel,
+  increaseLabel,
+  increaseDisabled,
+  onDecrease,
+  onIncrease,
+}: {
+  current: number;
+  total: number;
+  decreaseLabel?: string;
+  increaseLabel?: string;
+  increaseDisabled?: boolean;
+  onDecrease?: () => void;
+  onIncrease?: () => void;
+}) {
   const width = total <= 0 ? 0 : Math.min(100, (current / total) * 100);
   return (
     <span className="potion-meter-row">
       <span className="potion-meter" aria-hidden="true"><span style={{ width: `${width}%` }} /></span>
       <span className="potion-fraction">{current} / {total}</span>
+      {onDecrease && onIncrease && (
+        <span className="potion-meter-step">
+          <button
+            type="button"
+            aria-label={decreaseLabel}
+            onMouseDown={(event) => event.stopPropagation()}
+            onClick={(event) => {
+              event.stopPropagation();
+              onDecrease();
+            }}
+          >
+            −
+          </button>
+          <button
+            type="button"
+            aria-label={increaseLabel}
+            disabled={increaseDisabled}
+            onMouseDown={(event) => event.stopPropagation()}
+            onClick={(event) => {
+              event.stopPropagation();
+              onIncrease();
+            }}
+          >
+            +
+          </button>
+        </span>
+      )}
     </span>
   );
 }

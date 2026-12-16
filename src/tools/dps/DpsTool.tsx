@@ -5,6 +5,8 @@ import { Toggle } from "../../ui/Toggle";
 import { Tooltip } from "../../ui/Tooltip";
 import { calculateDps } from "./calculate";
 import { AMMO, DPS_CATALOG, ENEMIES, defaultAmmoId, modifierSummary, modifiersFor, recommendedModifier, searchWeapons, weaponById } from "./data";
+import { LoadoutEditor } from "./LoadoutEditor";
+import { cleanLoadout, emptyLoadout, migrateLegacy, resolveLoadout } from "./loadout";
 import { DEFAULT_INPUT, DIFFICULTIES, EMPTY_BONUSES, type BonusPercents, type DamageClass, type DpsInput, type DpsResult, type Modifier, type Weapon, type WeaponBreakdown } from "./types";
 
 const SAVE = "dps-setup.json";
@@ -55,7 +57,8 @@ export function DpsTool() {
   }, [picking]);
 
   const weapon = weaponById(setup.weaponId) ?? DPS_CATALOG.weapons[0];
-  const result = useMemo(() => calculateDps(DPS_CATALOG, setup), [setup]);
+  const resolved = useMemo(() => resolveLoadout(setup), [setup]);
+  const result = useMemo(() => calculateDps(DPS_CATALOG, resolved), [resolved]);
   const matches = useMemo(() => searchWeapons(query), [query]);
   const modifiers = modifiersFor(weapon);
   const currentModifier = modifiers.find((entry) => entry.name === result.primary.modifierName) ?? modifiers[0];
@@ -63,8 +66,6 @@ export function DpsTool() {
   const varied = weapon.parts.some((part) => part.ideal !== part.typical);
   const recommended = recommendedModifier(weapon);
   const recommendedName = modifiers.find((entry) => entry.id === recommended)?.name ?? "No modifier";
-  const labels = bonusLabels(weapon);
-  const loadout = matchingLoadout(setup, weapon.damageClass);
   const hero = result.phases[0];
   const enemy = ENEMIES.find((entry) => entry.id === setup.targetId);
   const totalHealth = result.phases.reduce((sum, phase) => sum + phase.health, 0);
@@ -93,19 +94,7 @@ export function DpsTool() {
     setSetup((current) => ({ ...current, [group]: { ...current[group], [key]: value } }));
   }
 
-  function applyLoadout(kind: "clear" | "emblem" | "avenger" | "destroyer") {
-    const damage = { ...EMPTY_BONUSES };
-    const crit = { ...EMPTY_BONUSES };
-    if (kind === "emblem") damage[weapon.damageClass] = 15;
-    if (kind === "avenger") damage.generic = 12;
-    if (kind === "destroyer") {
-      damage.generic = 10;
-      crit.generic = 8;
-    }
-    patch({ damage, crit });
-  }
-
-  const rows = damageFlow(weapon, currentModifier, setup, result, hero?.dps ?? 0);
+  const rows = damageFlow(weapon, currentModifier, resolved, result, hero?.dps ?? 0);
 
   const phaseTip = result.phases.map((phase) => `${phase.name}: ${trimNum(phase.health, 0)} HP, ${trimNum(phase.defense, 0)} defense`).join("\n");
 
@@ -155,11 +144,16 @@ export function DpsTool() {
                           <Mark weapon={entry} />
                           <span className="dps-result-copy">
                             <strong>{entry.name}</strong>
-                            <small>{CLASS_LABEL[entry.damageClass]}</small>
+                            <small>
+                              {CLASS_LABEL[entry.damageClass]}
+                              <span aria-hidden="true"> · </span>
+                              {entry.damage} dmg
+                              <span aria-hidden="true"> · </span>
+                              {entry.useTime} use
+                              <span aria-hidden="true"> · </span>
+                              {entry.crit}% crit
+                            </small>
                           </span>
-                          <span>{entry.damage} dmg</span>
-                          <span>{entry.useTime} use</span>
-                          <span>{entry.crit}% crit</span>
                         </button>
                       </li>
                     ))}
@@ -299,30 +293,6 @@ export function DpsTool() {
                 </label>
               )}
             </div>
-            <div className={`dps-bonuses ${labels.speed ? "" : "is-pair"}`}>
-              <NumberField label="Damage" value={setup.damage[weapon.damageClass]} onChange={(raw) => patchBonus("damage", weapon.damageClass, raw)} suffix="%" />
-              {labels.crit && (
-                <NumberField label="Crit" value={setup.crit[weapon.damageClass]} onChange={(raw) => patchBonus("crit", weapon.damageClass, raw)} suffix="%" />
-              )}
-              {labels.speed && (
-                <NumberField label="Speed" value={setup.meleeSpeed} onChange={(raw) => patch({ meleeSpeed: readNumber(raw, 0, 500, 0) })} suffix="%" />
-              )}
-            </div>
-            <div className="dps-chips">
-              <Tooltip content="Clears damage and crit bonuses.">
-                <button type="button" className={`dps-chip ${loadout === "none" ? "is-on" : ""}`} aria-pressed={loadout === "none"} onClick={() => applyLoadout("clear")}>None</button>
-              </Tooltip>
-              <Tooltip content={`+15% ${CLASS_LABEL[weapon.damageClass].toLowerCase()} damage.`}>
-                <button type="button" className={`dps-chip ${loadout === "emblem" ? "is-on" : ""}`} aria-pressed={loadout === "emblem"} onClick={() => applyLoadout("emblem")}>Emblem</button>
-              </Tooltip>
-              <Tooltip content="+12% damage.">
-                <button type="button" className={`dps-chip ${loadout === "avenger" ? "is-on" : ""}`} aria-pressed={loadout === "avenger"} onClick={() => applyLoadout("avenger")}>Avenger</button>
-              </Tooltip>
-              <Tooltip content="+10% damage and +8% crit.">
-                <button type="button" className={`dps-chip ${loadout === "destroyer" ? "is-on" : ""}`} aria-pressed={loadout === "destroyer"} onClick={() => applyLoadout("destroyer")}>Destroyer</button>
-              </Tooltip>
-            </div>
-
             {varied && (
               <div className="dps-field">
                 <span>Projectiles</span>
@@ -369,39 +339,14 @@ export function DpsTool() {
               </div>
             )}
 
-            <details className="dps-fold">
-              <summary>More bonuses</summary>
-              <div className="dps-fold-body">
-                <div className="dps-extra">
-                  <NumberField label="Generic damage %" value={setup.damage.generic} onChange={(raw) => patchBonus("damage", "generic", raw)} />
-                  <NumberField label="Generic crit %" value={setup.crit.generic} onChange={(raw) => patchBonus("crit", "generic", raw)} />
-                  <NumberField label="Whip speed %" value={setup.whipSpeed} onChange={(raw) => patch({ whipSpeed: readNumber(raw, 0, 500, 0) })} />
-                  <NumberField label="Armor penetration" value={setup.armorPenetration} onChange={(raw) => patch({ armorPenetration: readNumber(raw, 0, 1000, 0) })} />
-                </div>
-                <div className="dps-checks">
-                  <Check label="Magic Quiver" checked={setup.quiver} onChange={(quiver) => patch({ quiver })} />
-                  <Check label="Molten Quiver" checked={setup.moltenQuiver} onChange={(moltenQuiver) => patch({ moltenQuiver })} />
-                  <Check label="Archery" checked={setup.archery} onChange={(archery) => patch({ archery })} />
-                  <Check label="Shroomite helmet" checked={setup.shroomiteHead} onChange={(shroomiteHead) => patch({ shroomiteHead })} />
-                  <Check label="Vortex stealth" checked={setup.vortexStealth} onChange={(vortexStealth) => patch({ vortexStealth })} />
-                  <Check label="Obsidian armor" checked={setup.obsidianArmor} onChange={(obsidianArmor) => patch({ obsidianArmor })} />
-                  <Check label="Well Fed" checked={setup.wellFed} onChange={(wellFed) => patch({ wellFed })} />
-                  <Check label="Wrath" checked={setup.wrath} onChange={(wrath) => patch({ wrath })} />
-                  <Check label="Rage" checked={setup.rage} onChange={(rage) => patch({ rage })} />
-                  <Check label="Magic Power" checked={setup.magicPower} onChange={(magicPower) => patch({ magicPower })} />
-                  <Check label="Summoning potion" checked={setup.summoningPotion} onChange={(summoningPotion) => patch({ summoningPotion })} />
-                  <Check label="Bewitched" checked={setup.bewitched} onChange={(bewitched) => patch({ bewitched })} />
-                  <Check label="Striking Moment" checked={setup.strikingMoment} onChange={(strikingMoment) => patch({ strikingMoment })} />
-                </div>
-                {weapon.damageClass === "magic" && setup.manaMode === "real" && (
-                  <div className="dps-extra">
-                    <NumberField label="Mana cost reduction %" value={setup.manaCostReduction} onChange={(raw) => patch({ manaCostReduction: readNumber(raw, 0, 100, 0) })} />
-                    <NumberField label="Regen bonus" value={setup.manaRegenBonus} onChange={(raw) => patch({ manaRegenBonus: readNumber(raw, 0, 200, 0) })} />
-                    <NumberField label="Mana Sickness %" value={setup.manaSickness} onChange={(raw) => patch({ manaSickness: readNumber(raw, 0, 100, 0) })} />
-                  </div>
-                )}
+            <LoadoutEditor setup={setup} weapon={weapon} onChange={patch} onBonus={patchBonus} />
+            {weapon.damageClass === "magic" && setup.manaMode === "real" && (
+              <div className="dps-extra">
+                <NumberField label="Mana cost reduction %" value={setup.manaCostReduction} onChange={(raw) => patch({ manaCostReduction: readNumber(raw, 0, 100, 0) })} />
+                <NumberField label="Regen bonus" value={setup.manaRegenBonus} onChange={(raw) => patch({ manaRegenBonus: readNumber(raw, 0, 200, 0) })} />
+                <NumberField label="Mana Sickness %" value={setup.manaSickness} onChange={(raw) => patch({ manaSickness: readNumber(raw, 0, 100, 0) })} />
               </div>
-            </details>
+            )}
           </section>
 
           <section className="dps-panel dps-break">
@@ -443,15 +388,6 @@ function NumberField({ label, value, onChange, suffix }: { label: string; value:
         <input type="number" value={Number.isFinite(value) ? value : 0} onChange={(event) => onChange(event.target.value)} />
         {suffix && <em>{suffix}</em>}
       </span>
-    </label>
-  );
-}
-
-function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }) {
-  return (
-    <label className="dps-check">
-      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
-      {label}
     </label>
   );
 }
@@ -528,32 +464,18 @@ function formatDamageBonuses(setup: DpsInput, weapon: Weapon): string {
   return parts.length ? parts.join(", ") : "+0%";
 }
 
-function bonusLabels(weapon: Weapon): { damage: string; crit: string | null; speed: string | null } {
-  const name = CLASS_LABEL[weapon.damageClass];
-  return {
-    damage: `${name} damage`,
-    crit: weapon.role === "whip" ? null : `${name} crit`,
-    speed: weapon.timing === "melee" || weapon.timing === "whip" ? "Melee speed" : null,
-  };
-}
-
-function matchingLoadout(setup: DpsInput, damageClass: DamageClass): "none" | "emblem" | "avenger" | "destroyer" | null {
-  const keys = ["generic", "melee", "ranged", "magic", "summon"] as const;
-  const same = (left: BonusPercents, right: BonusPercents) => keys.every((key) => left[key] === right[key]);
-  if (same(setup.damage, EMPTY_BONUSES) && same(setup.crit, EMPTY_BONUSES)) return "none";
-  if (same(setup.damage, { ...EMPTY_BONUSES, [damageClass]: 15 }) && same(setup.crit, EMPTY_BONUSES)) return "emblem";
-  if (same(setup.damage, { ...EMPTY_BONUSES, generic: 12 }) && same(setup.crit, EMPTY_BONUSES)) return "avenger";
-  if (same(setup.damage, { ...EMPTY_BONUSES, generic: 10 }) && same(setup.crit, { ...EMPTY_BONUSES, generic: 8 })) return "destroyer";
-  return null;
-}
-
 function perAttack(breakdown: WeaponBreakdown): number {
   if (breakdown.attacksPerSecond <= 0) return breakdown.parts[0]?.expected ?? 0;
   return breakdown.parts.reduce((sum, part) => sum + (part.expected * part.perSecond) / breakdown.attacksPerSecond, 0);
 }
 
 function freshInput(): DpsInput {
-  return { ...DEFAULT_INPUT, damage: { ...EMPTY_BONUSES }, crit: { ...EMPTY_BONUSES } };
+  return {
+    ...DEFAULT_INPUT,
+    damage: { ...EMPTY_BONUSES },
+    crit: { ...EMPTY_BONUSES },
+    loadout: emptyLoadout(),
+  };
 }
 
 function sanitize(saved: Partial<DpsInput> | undefined): DpsInput {
@@ -567,6 +489,15 @@ function sanitize(saved: Partial<DpsInput> | undefined): DpsInput {
     : AMMO.some((entry) => entry.id === saved.ammoId && entry.kind === weapon.ammo) ? saved.ammoId ?? "" : defaultAmmoId(weapon);
   const targetId = saved.targetId === "custom" || ENEMIES.some((enemy) => enemy.id === saved.targetId) ? saved.targetId ?? "blue-slime" : "blue-slime";
   const difficulty = DIFFICULTIES.includes(saved.difficulty as DpsInput["difficulty"]) ? saved.difficulty ?? "classic" : "classic";
+  let damage = { ...EMPTY_BONUSES, ...saved.damage };
+  let crit = { ...EMPTY_BONUSES, ...saved.crit };
+  let loadout = saved.loadout ? cleanLoadout(saved.loadout) : emptyLoadout();
+  if (!saved.loadout) {
+    const migrated = migrateLegacy({ ...base, ...saved, damage, crit, loadout });
+    loadout = migrated.loadout;
+    damage = migrated.damage;
+    crit = migrated.crit;
+  }
   return {
     ...base,
     ...saved,
@@ -576,8 +507,9 @@ function sanitize(saved: Partial<DpsInput> | undefined): DpsInput {
     pairedId: typeof saved.pairedId === "string" ? saved.pairedId : "",
     targetId,
     difficulty,
-    damage: { ...EMPTY_BONUSES, ...saved.damage },
-    crit: { ...EMPTY_BONUSES, ...saved.crit },
+    damage,
+    crit,
+    loadout,
     hitMode: saved.hitMode === "ideal" || saved.hitMode === "manual" ? saved.hitMode : "typical",
     manaMode: saved.manaMode === "real" ? "real" : "infinite",
   };

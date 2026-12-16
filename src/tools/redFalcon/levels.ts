@@ -44,6 +44,12 @@ export function nextStage(id: StageId): StageId | null {
   return index >= 0 && index < ORDER.length - 1 ? ORDER[index + 1] : null;
 }
 
+/** Movement scale. Surface is the slowest, and each later stage is a little faster. */
+export function stagePace(id: StageId): number {
+  const index = Math.max(0, ORDER.indexOf(id));
+  return 0.62 + index * 0.1;
+}
+
 function blank(width: number): string[] {
   return Array.from({ length: 14 }, () => ".".repeat(width));
 }

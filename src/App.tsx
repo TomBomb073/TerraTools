@@ -5,7 +5,9 @@ import { SettingsProvider } from "./services/settings";
 import { FeedbackPage } from "./shell/FeedbackPage";
 import { Home } from "./shell/Home";
 import { SettingsPage } from "./shell/SettingsPage";
+import { SecretsGate } from "./shell/SecretsGate";
 import { Shell } from "./shell/Shell";
+import { AnglerQuestTool } from "./tools/angler/AnglerQuestTool";
 import { ConsumablesTool } from "./tools/consumables/ConsumablesTool";
 import { DpsTool } from "./tools/dps/DpsTool";
 import { FishingTool } from "./tools/fishing/FishingTool";
@@ -29,10 +31,11 @@ export function App() {
             <Route path="tools/fishing" element={<FishingTool />} />
             <Route path="tools/housing" element={<HousingTool />} />
             <Route path="tools/hooks" element={<HooksTool />} />
+            <Route path="tools/angler-quests" element={<AnglerQuestTool />} />
             <Route path="tools/consumables" element={<ConsumablesTool />} />
             <Route path="tools/ores" element={<OresTool />} />
             <Route path="tools/potions" element={<PotionsTool />} />
-            <Route path="tools/dps" element={<DpsTool />} />
+            <Route path="tools/dps" element={<SecretsGate><DpsTool /></SecretsGate>} />
             <Route path="tools/red-falcon" element={<Suspense fallback={<p className="falcon-read">READING DISK...</p>}><RedFalconTool /></Suspense>} />
           </Route>
         </Routes>

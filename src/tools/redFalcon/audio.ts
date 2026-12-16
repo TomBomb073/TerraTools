@@ -1,21 +1,45 @@
 import type { MusicId } from "./levels";
 
-const TUNES: Record<Exclude<MusicId, "none">, number[]> = {
-  surface: [523, 659, 784, 659, 587, 523, 440, 392, 440, 523, 587, 523, 494, 440, 392, 349],
-  cave: [220, 262, 311, 262, 196, 220, 247, 196, 175, 196, 220, 165, 196, 220, 247, 220],
-  under: [330, 392, 494, 392, 349, 330, 294, 330, 370, 440, 370, 330, 294, 277, 247, 294],
-  boss: [165, 165, 196, 165, 147, 165, 185, 165, 139, 165, 196, 220, 165, 147, 131, 147],
+interface Line {
+  notes: number[];
+  hold: number;
+}
+
+const TUNES: Record<Exclude<MusicId, "none">, { lead: Line; bass: Line }> = {
+  surface: {
+    lead: { notes: [523, 659, 784, 880, 784, 659, 698, 784, 659, 587, 523, 587], hold: 10 },
+    bass: { notes: [131, 165, 196, 165, 147, 131, 117, 131], hold: 15 },
+  },
+  cave: {
+    lead: { notes: [392, 349, 330, 294, 330, 349, 294, 262, 294, 330, 262, 247], hold: 11 },
+    bass: { notes: [98, 110, 131, 110, 87, 98, 110, 82], hold: 16 },
+  },
+  under: {
+    lead: { notes: [440, 415, 392, 349, 392, 440, 494, 440, 392, 349, 330, 349], hold: 9 },
+    bass: { notes: [110, 87, 98, 110, 73, 87, 98, 110], hold: 14 },
+  },
+  boss: {
+    lead: { notes: [349, 415, 466, 415, 349, 311, 349, 415, 311, 277, 311, 349], hold: 8 },
+    bass: { notes: [87, 87, 73, 87, 98, 73, 65, 73], hold: 12 },
+  },
 };
+
+interface Voice {
+  osc: OscillatorNode;
+  gain: GainNode;
+  peak: number;
+  notes: number[];
+  hold: number;
+  step: number;
+  left: number;
+}
 
 export class Chiptune {
   private ctx: AudioContext | null = null;
-  private osc: OscillatorNode | null = null;
-  private gain: GainNode | null = null;
   private master: GainNode | null = null;
+  private lead: Voice | null = null;
+  private bass: Voice | null = null;
   private muted = false;
-  private pattern: number[] = [];
-  private step = 0;
-  private wait = 0;
 
   unlock() {
     if (this.ctx) {
@@ -26,19 +50,24 @@ export class Chiptune {
     const master = ctx.createGain();
     master.gain.value = this.muted ? 0 : 1;
     master.connect(ctx.destination);
+    this.ctx = ctx;
+    this.master = master;
+    this.lead = this.voice(0.02);
+    this.bass = this.voice(0.016);
+    void ctx.resume();
+  }
+
+  private voice(level: number): Voice {
+    const ctx = this.ctx!;
     const gain = ctx.createGain();
     gain.gain.value = 0;
-    gain.connect(master);
+    gain.connect(this.master!);
     const osc = ctx.createOscillator();
     osc.type = "square";
-    osc.frequency.value = 220;
+    osc.frequency.value = 110;
     osc.connect(gain);
     osc.start();
-    this.ctx = ctx;
-    this.osc = osc;
-    this.gain = gain;
-    this.master = master;
-    void ctx.resume();
+    return { osc, gain, peak: level, notes: [], hold: 8, step: 0, left: 0 };
   }
 
   setMuted(muted: boolean) {
@@ -48,23 +77,42 @@ export class Chiptune {
   }
 
   play(kind: MusicId) {
-    this.pattern = kind === "none" ? [] : TUNES[kind];
-    this.step = 0;
-    this.wait = 0;
-    if (!this.pattern.length) this.gain?.gain.setTargetAtTime(0, this.ctx?.currentTime ?? 0, 0.02);
+    const tune = kind === "none" ? null : TUNES[kind];
+    this.assign(this.lead, tune?.lead);
+    this.assign(this.bass, tune?.bass);
+  }
+
+  private assign(voice: Voice | null, line: Line | undefined) {
+    if (!voice) return;
+    voice.notes = line?.notes ?? [];
+    voice.hold = line?.hold ?? 8;
+    voice.step = 0;
+    voice.left = 0;
+    if (!voice.notes.length) voice.gain.gain.setTargetAtTime(0, this.ctx?.currentTime ?? 0, 0.02);
   }
 
   tick() {
-    if (!this.ctx || !this.osc || !this.gain || !this.pattern.length) return;
-    if (this.wait > 0) {
-      this.wait--;
+    this.advance(this.lead);
+    this.advance(this.bass);
+  }
+
+  private advance(voice: Voice | null) {
+    if (!this.ctx || !voice || !voice.notes.length) return;
+    if (voice.left > 0) {
+      voice.left--;
       return;
     }
-    const freq = this.pattern[this.step % this.pattern.length];
-    this.osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-    this.gain.gain.setTargetAtTime(0.028, this.ctx.currentTime, 0.01);
-    this.step++;
-    this.wait = 8;
+    const freq = voice.notes[voice.step % voice.notes.length];
+    voice.step++;
+    voice.left = voice.hold;
+    const now = this.ctx.currentTime;
+    const release = Math.max(0.04, (voice.hold - 2) / 60);
+    voice.osc.frequency.cancelScheduledValues(now);
+    voice.osc.frequency.setValueAtTime(freq, now);
+    voice.gain.gain.cancelScheduledValues(now);
+    voice.gain.gain.setValueAtTime(0.0001, now);
+    voice.gain.gain.linearRampToValueAtTime(voice.peak, now + 0.012);
+    voice.gain.gain.linearRampToValueAtTime(0.0001, now + release);
   }
 
   blip(freq: number, ms: number) {
@@ -92,7 +140,8 @@ export class Chiptune {
   close() {
     void this.ctx?.close();
     this.ctx = null;
-    this.osc = null;
-    this.gain = null;
+    this.master = null;
+    this.lead = null;
+    this.bass = null;
   }
 }

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { asset } from "../services/assets";
 import { useSecrets } from "../services/secrets";
-import { categories as filterCategories, tools } from "../tools/registry";
+import { categories as filterCategories, isToolVisible, tools } from "../tools/registry";
 import { IconBolt, IconBook, IconHome, IconNote, IconSecret, IconSettings, IconSword, IconTools, IconTracker } from "../ui/icons";
 import { SearchInput } from "../ui/SearchInput";
 import { SidebarItem } from "../ui/SidebarItem";
@@ -32,14 +32,16 @@ export function Shell() {
   const onSettings = pathname === "/settings";
   const onFeedback = pathname === "/feedback";
   const tool = tools.find((item) => item.route === pathname);
-  const secretTool = tool?.category === "Secret" && !secrets.enabled;
+  const secretTool = Boolean(tool && !isToolVisible(tool, secrets.enabled));
   const title = onHome ? "Home" : onSettings ? "Settings" : onFeedback ? "Feedback" : secretTool ? "TerraTools" : tool?.name ?? "TerraTools";
   const subtitle = onHome ? "Your Terraria tool hub" : onSettings ? "Appearance and display" : onFeedback || secretTool ? "" : tool?.category ?? "";
   const hub = useMemo<HubState>(() => ({ query, setQuery, category, setCategory }), [query, category]);
-  const sections = filterCategories.filter((item) => item !== "All" && (secrets.enabled || item !== "Secret"));
+  const sections = filterCategories.filter((item) => item !== "All" && tools.some((entry) => entry.category === item && isToolVisible(entry, secrets.enabled)));
 
   useEffect(() => {
-    if (!secrets.enabled && category === "Secret") setCategory("All");
+    if (category === "All") return;
+    const any = tools.some((entry) => entry.category === category && isToolVisible(entry, secrets.enabled));
+    if (!any) setCategory("All");
   }, [secrets.enabled, category]);
 
   function openCategory(next: string) {

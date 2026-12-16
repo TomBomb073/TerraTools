@@ -97,6 +97,17 @@ export interface BonusPercents {
   summon: number;
 }
 
+/** Equipped gear. Empty strings are vacant slots. Effects come from these ids. */
+export interface Loadout {
+  head: string;
+  body: string;
+  legs: string;
+  accessories: string[];
+  buffs: string[];
+  /** Vortex stealth is a state, available only while the full Vortex set is equipped. */
+  vortexStealth: boolean;
+}
+
 export interface DpsInput {
   weaponId: string;
   modifierId: string;
@@ -137,6 +148,7 @@ export interface DpsInput {
   usePotions: boolean;
   /** Magic damage removed while Mana Sickness is up, in percentage points. */
   manaSickness: number;
+  loadout: Loadout;
 }
 
 export interface PartResult {
@@ -258,4 +270,12 @@ export const DEFAULT_INPUT: DpsInput = {
   manaRegenBonus: 0,
   usePotions: false,
   manaSickness: 0,
+  loadout: {
+    head: "",
+    body: "",
+    legs: "",
+    accessories: ["", "", "", "", ""],
+    buffs: [],
+    vortexStealth: false,
+  },
 };

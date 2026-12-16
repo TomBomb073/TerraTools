@@ -12,6 +12,7 @@ const FILES: &[&str] = &[
     "ores-progress.json",
     "potion-plan.json",
     "dps-setup.json",
+    "angler-quest.json",
     "secret-settings.json",
     "updater-settings.json",
 ];

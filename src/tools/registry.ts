@@ -26,6 +26,14 @@ export const tools: ToolDefinition[] = [
     category: "Reference",
   },
   {
+    id: "angler-quests",
+    name: "Fishing Quest Progression",
+    description: "See Angler quest milestones, guaranteed rewards, random unlocks, and how odds change as you progress.",
+    icon: "🐟",
+    route: "/tools/angler-quests",
+    category: "Reference",
+  },
+  {
     id: "consumables",
     name: "Consumables",
     description: "Track Life Crystals, mana, and the other permanent boosts for each character.",
@@ -56,6 +64,7 @@ export const tools: ToolDefinition[] = [
     icon: "⚔",
     route: "/tools/dps",
     category: "Calculator / Combat",
+    requiresSecrets: true,
   },
   {
     id: "red-falcon",
@@ -68,6 +77,11 @@ export const tools: ToolDefinition[] = [
 ];
 
 export const categories: Array<"All" | ToolCategory> = ["All", "Automation", "Reference", "Tracker", "Calculator / Combat", "Secret"];
+
+export function isToolVisible(tool: ToolDefinition, secretsEnabled: boolean): boolean {
+  if (secretsEnabled) return true;
+  return tool.category !== "Secret" && !tool.requiresSecrets;
+}
 
 export function filterTools(query: string, category: string): ToolDefinition[] {
   const text = query.trim().toLowerCase();

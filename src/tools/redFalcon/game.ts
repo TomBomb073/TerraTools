@@ -1,12 +1,11 @@
 import { Chiptune } from "./audio";
 import { pushCheat } from "./cheat";
+import { overlapsPlatform, PLATFORM_THICK, PLATFORM_TOP, supportTop, TILE } from "./collision";
 import { centerText, text } from "./font";
-import { BODY, levelById, nextStage, type StageId, type WeaponId } from "./levels";
+import { BODY, levelById, nextStage, stagePace, type StageId, type WeaponId } from "./levels";
 import { ART, blit } from "./sprites";
-
-const TILE = 16;
 const GRAV = 0.2;
-const JUMP = -5;
+const JUMP = -4.6;
 const RUN = 0.95;
 const VIEW_W = 256;
 const VIEW_H = 240;
@@ -434,18 +433,19 @@ export class FalconGame {
   }
 
   private updateEnemies() {
+    const pace = stagePace(this.level.id);
     for (const enemy of this.enemies) {
       enemy.t++;
       if (enemy.fly) {
         if (enemy.kind === "hungry") {
-          enemy.x += 1.55;
+          enemy.x += 1.55 * pace;
           enemy.y = enemy.baseY + Math.sin(enemy.t / 8) * 20;
           if (enemy.x > this.cam + VIEW_W + 8) {
             enemy.hp = 0;
             enemy.scored = true;
           }
         } else {
-          enemy.x += enemy.face * (enemy.kind === "demon" ? 0.55 : 0.75);
+          enemy.x += enemy.face * (enemy.kind === "demon" ? 0.55 : 0.75) * pace;
           enemy.y = enemy.baseY + Math.sin(enemy.t / 14) * 12;
           if (enemy.x < 8 || enemy.x > this.worldW - 24) enemy.face *= -1;
           if ((enemy.kind === "demon" || enemy.kind === "eye") && enemy.t % 100 === 0) this.enemyShot(enemy);
@@ -453,8 +453,8 @@ export class FalconGame {
       } else if (enemy.kind === "slime" || enemy.kind === "lavaslime" || enemy.kind === "imp" || enemy.kind === "giant") {
         if (enemy.onGround && enemy.t > 28) {
           enemy.face = this.player.x > enemy.x ? 1 : -1;
-          enemy.vy = enemy.kind === "giant" ? -4.1 : -3.3;
-          enemy.vx = enemy.face * (enemy.kind === "giant" ? 0.75 : enemy.kind === "lavaslime" ? 0.7 : 0.5);
+          enemy.vy = (enemy.kind === "giant" ? -4.1 : -3.3) * Math.min(1, 0.85 + pace * 0.15);
+          enemy.vx = enemy.face * (enemy.kind === "giant" ? 0.75 : enemy.kind === "lavaslime" ? 0.7 : 0.5) * pace;
           enemy.onGround = false;
           enemy.t = 0;
           if (enemy.kind === "giant") this.shake = 6;
@@ -465,7 +465,7 @@ export class FalconGame {
         this.resolveY(enemy, false);
       } else {
         enemy.face = this.player.x > enemy.x ? 1 : -1;
-        enemy.vx = enemy.face * 0.42;
+        enemy.vx = enemy.face * 0.42 * pace;
         const ahead = enemy.x + (enemy.face > 0 ? enemy.w + 2 : -2);
         if (enemy.onGround && !this.solidAt(ahead, enemy.y + enemy.h + 2)) enemy.vx = 0;
         enemy.vy = Math.min(4.4, enemy.vy + GRAV);
@@ -485,7 +485,7 @@ export class FalconGame {
       y: enemy.y + 6,
       w: 4,
       h: 3,
-      vx: dir * 1.5,
+      vx: dir * 1.5 * stagePace(this.level.id),
       vy: 0,
       damage: 1,
       pierce: false,
@@ -635,15 +635,16 @@ export class FalconGame {
     for (let row = y0; row <= y1; row++) {
       for (let col = x0; col <= x1; col++) {
         const tile = this.tile(col, row);
-        const hard = tile === "#" || tile === "~";
-        const platform = tile === "-" && body.vy >= 0 && before <= row * TILE + 1 && !(player && this.drop > 0);
-        if (!hard && !platform) continue;
+        const surface = supportTop(tile, row);
+        if (surface == null) continue;
+        const platform = tile === "-";
+        if (platform && (body.vy < 0 || before > surface + 1 || (player && this.drop > 0))) continue;
         if (body.vy > 0) {
-          body.y = row * TILE - body.h;
+          body.y = surface - body.h;
           body.vy = 0;
           body.onGround = true;
-          if (player && tile === "-") this.player.onPlatform = true;
-        } else if (body.vy < 0 && hard) {
+          if (player && platform) this.player.onPlatform = true;
+        } else if (body.vy < 0 && !platform) {
           body.y = (row + 1) * TILE;
           body.vy = 0;
         }
@@ -665,8 +666,9 @@ export class FalconGame {
   }
 
   private blocked(shot: Shot): boolean {
-    const tile = this.tile(Math.floor((shot.x + shot.w / 2) / TILE), Math.floor((shot.y + shot.h / 2) / TILE));
-    return tile === "#" || tile === "~" || tile === "-";
+    const col = Math.floor((shot.x + shot.w / 2) / TILE);
+    const row = Math.floor((shot.y + shot.h / 2) / TILE);
+    return overlapsPlatform(this.tile(col, row), shot.y + shot.h / 2);
   }
 
   private touching(kind: string): boolean {
@@ -746,7 +748,7 @@ export class FalconGame {
         const y = row * TILE;
         if (tile === "-") {
           ctx.fillStyle = pal.accent;
-          ctx.fillRect(x, y + 6, TILE, 4);
+          ctx.fillRect(x, y + PLATFORM_TOP, TILE, PLATFORM_THICK);
           continue;
         }
         ctx.fillStyle = tile === "~" ? pal.lava : pal.brick;
@@ -785,7 +787,7 @@ export class FalconGame {
     const down = this.held.has("ArrowDown");
     const running = !up && !down && Math.abs(this.player.vx) > 0.2 && this.player.onGround;
     const frame = up ? 3 : down ? 4 : running ? 1 + (Math.floor(this.frame / 8) % 2) : 0;
-    blit(ctx, ART.player[frame], this.player.x - 2 - this.cam, this.player.y - 2, PLAYER_COLORS, this.player.face < 0, 1);
+    blit(ctx, ART.player[frame], this.player.x - 2 - this.cam, this.player.y, PLAYER_COLORS, this.player.face < 0, 1);
   }
 
   private drawEnemy(ctx: CanvasRenderingContext2D, enemy: Actor) {

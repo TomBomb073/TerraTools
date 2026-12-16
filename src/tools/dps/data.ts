@@ -1,4 +1,5 @@
 import type { Ammo, Difficulty, Enemy, Modifier, Phase, Weapon } from "./types";
+import generatedWeapons from "./weapons.json";
 
 const one = (name: string, factor = 1, delivery: Weapon["parts"][number]["delivery"] = "melee"): Weapon["parts"] => [
   { name, factor, ideal: 1, typical: 1, delivery, iframeTicks: 0 },
@@ -438,10 +439,51 @@ export const ENEMIES: Enemy[] = [
   },
 ];
 
-export const DPS_CATALOG = { weapons: WEAPONS, modifiers: MODIFIERS, ammo: AMMO, enemies: ENEMIES };
+interface GeneratedWeapon {
+  id: string;
+  name: string;
+  damageClass: Weapon["damageClass"];
+  role: Weapon["role"];
+  damage: number;
+  useTime: number;
+  useAnimation: number;
+  knockback: number;
+  crit: number;
+  mana: number;
+  autoReuse: boolean;
+  reuseDelay: number;
+  ammo: Weapon["ammo"];
+  timing: Weapon["timing"];
+  armorPenetration: number;
+  note: string;
+}
+
+function fromGenerated(entry: GeneratedWeapon): Weapon {
+  return {
+    ...entry,
+    meleeSpeedMultiplier: entry.id === "terra-blade" ? 0.75 : 1,
+    attackInterval: 0,
+    scaling: "none",
+    tagDamage: 0,
+    tagCrit: 0,
+    tagDuration: 0,
+    dotDps: 0,
+    dotDuration: 0,
+    parts: one(entry.role === "whip" ? "Whip" : "Hit", 1, entry.timing === "melee" ? "melee" : "projectile"),
+  };
+}
+
+const curatedIds = new Set(WEAPONS.map((weapon) => weapon.id));
+const generated = (generatedWeapons as GeneratedWeapon[])
+  .filter((weapon) => !curatedIds.has(weapon.id))
+  .map(fromGenerated);
+
+export const WEAPON_LIST: Weapon[] = [...WEAPONS, ...generated];
+
+export const DPS_CATALOG = { weapons: WEAPON_LIST, modifiers: MODIFIERS, ammo: AMMO, enemies: ENEMIES };
 
 export function weaponById(id: string): Weapon | undefined {
-  return WEAPONS.find((weapon) => weapon.id === id);
+  return WEAPON_LIST.find((weapon) => weapon.id === id);
 }
 
 export function defaultAmmoId(weapon: Weapon | undefined): string {
@@ -493,10 +535,10 @@ export function searchWeapons(query: string): Weapon[] {
   const text = normalize(query);
   if (!text) return [];
   const tokens = text.split(" ").filter(Boolean);
-  return WEAPONS.filter((weapon) => {
+  return WEAPON_LIST.filter((weapon) => {
     const name = normalize(weapon.name);
     return name.includes(text) || tokens.every((token) => name.includes(token));
-  }).slice(0, 8);
+  }).slice(0, 12);
 }
 
 function normalize(value: string): string {
