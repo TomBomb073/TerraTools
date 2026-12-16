@@ -1,0 +1,1 @@
+"""NPC housing reference tool."""

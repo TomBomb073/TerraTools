@@ -1,0 +1,146 @@
+[
+  {
+    "id": "life_crystal",
+    "name": "Life Crystal",
+    "itemId": 29,
+    "kind": "health",
+    "maximum": 15,
+    "effect": "Adds 20 max health, up to 400.",
+    "source": "Found underground: in chests and cabins, growing in the caverns, and from Life Crystal Boulders. Use 15 to reach 400 health."
+  },
+  {
+    "id": "mana_crystal",
+    "name": "Mana Crystal",
+    "itemId": 109,
+    "kind": "mana",
+    "maximum": 9,
+    "effect": "Adds 20 max mana, up to 200.",
+    "source": "Craft one from 5 Fallen Stars. Fallen Stars drop at night. Use 9 to reach 200 mana."
+  },
+  {
+    "id": "torch_god",
+    "name": "Torch God's Favor",
+    "itemId": 5043,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Torches in hand can swap to the biome you are standing in.",
+    "source": "Below the surface, stand where at least 101 torches sit in a small area. Survive The Torch God until at least 95 torches have fired."
+  },
+  {
+    "id": "artisan_loaf",
+    "name": "Artisan Loaf",
+    "itemId": 5326,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Crafting stations reach 4 tiles farther.",
+    "source": "Bought from the Skeleton Merchant for 10 gold during a waning crescent, a new moon, or a waxing crescent."
+  },
+  {
+    "id": "combat_book",
+    "name": "Advanced Combat Techniques",
+    "itemId": 4382,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Town NPCs gain 8 defense, 25% damage, 20% attack speed, and 250 health. Once per world.",
+    "source": "Fish it up during a Blood Moon. The catch is extremely rare, and a world only yields one until it is used."
+  },
+  {
+    "id": "demon_heart",
+    "name": "Demon Heart",
+    "itemId": 3335,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Adds a sixth accessory slot. The extra slot turns off in a Classic world.",
+    "source": "Expert or Master Mode. It drops from the Wall of Flesh treasure bag."
+  },
+  {
+    "id": "life_fruit",
+    "name": "Life Fruit",
+    "itemId": 1291,
+    "kind": "health",
+    "maximum": 20,
+    "effect": "Adds 5 max health, from 400 up to 500.",
+    "source": "Grows on jungle grass in the Underground Jungle after a mechanical boss is defeated. It can only be used at 400 health. Use 20 to reach 500."
+  },
+  {
+    "id": "vital_crystal",
+    "name": "Vital Crystal",
+    "itemId": 5337,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Health regeneration ramps up 20% faster.",
+    "source": "Throw a Life Crystal into Shimmer."
+  },
+  {
+    "id": "arcane_crystal",
+    "name": "Arcane Crystal",
+    "itemId": 5339,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Mana starts regenerating a little sooner.",
+    "source": "Throw a Mana Crystal into Shimmer."
+  },
+  {
+    "id": "aegis_fruit",
+    "name": "Aegis Fruit",
+    "itemId": 5338,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Adds 4 defense.",
+    "source": "Throw a Life Fruit into Shimmer."
+  },
+  {
+    "id": "ambrosia",
+    "name": "Ambrosia",
+    "itemId": 5342,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Mining, and placing tiles and walls, is 5% faster.",
+    "source": "Throw any fruit other than a Life Fruit into Shimmer. Apples, peaches, and the other fruit that grow on trees all work."
+  },
+  {
+    "id": "galaxy_pearl",
+    "name": "Galaxy Pearl",
+    "itemId": 5340,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Adds 0.03 luck.",
+    "source": "Throw a Pink Pearl into Shimmer. Pink Pearls are a rare fishing catch."
+  },
+  {
+    "id": "gummy_worm",
+    "name": "Gummy Worm",
+    "itemId": 5341,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Adds 3 fishing power.",
+    "source": "Throw a Gold Worm into Shimmer."
+  },
+  {
+    "id": "minecart_kit",
+    "name": "Minecart Upgrade Kit",
+    "itemId": 5289,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Minecarts gain a higher top speed and a front laser.",
+    "source": "Expert or Master Mode. The three mechanical bosses drop a battery piece, a wagon piece, and a wheel piece. Craft them together at a Mythril or Orichalcum Anvil."
+  },
+  {
+    "id": "peddler_satchel",
+    "name": "Peddler's Satchel",
+    "itemId": 5343,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "The Traveling Merchant sells one extra item. Once per world.",
+    "source": "Throw a Peddler's Hat into Shimmer. The Traveling Merchant drops the hat rarely if he is killed."
+  },
+  {
+    "id": "combat_book_two",
+    "name": "Advanced Combat Techniques: Volume Two",
+    "itemId": 5336,
+    "kind": "buff",
+    "maximum": 1,
+    "effect": "Town NPCs gain the same bonus as the first book, and the two stack. Once per world.",
+    "source": "Throw a spell tome into Shimmer, such as the Water Bolt or the Demon Scythe."
+  }
+]

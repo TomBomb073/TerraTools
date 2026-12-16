@@ -1,0 +1,749 @@
+{
+  "biomes": [
+    {
+      "id": "forest",
+      "name": "Forest",
+      "color": "#2f6b3a"
+    },
+    {
+      "id": "snow",
+      "name": "Snow",
+      "color": "#6f93a8"
+    },
+    {
+      "id": "desert",
+      "name": "Desert",
+      "color": "#a8843c"
+    },
+    {
+      "id": "jungle",
+      "name": "Jungle",
+      "color": "#1d6a45"
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "color": "#1f6f8a"
+    },
+    {
+      "id": "hallow",
+      "name": "Hallow",
+      "color": "#b56a9a"
+    },
+    {
+      "id": "underground",
+      "name": "Underground",
+      "color": "#6b5346"
+    },
+    {
+      "id": "mushroom",
+      "name": "Glowing Mushroom",
+      "color": "#3c6b8a"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "guide",
+      "name": "Guide",
+      "spawn": "Already in a new world. Moves back in the morning after he is killed, once a house is free.",
+      "color": "#d7c4a3",
+      "sellsPylon": false,
+      "princess": false,
+      "lovedBiomes": [
+        "forest"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "ocean"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [],
+      "likedNpcs": [
+        "zoologist",
+        "clothier"
+      ],
+      "dislikedNpcs": [
+        "steampunker"
+      ],
+      "hatedNpcs": [
+        "painter"
+      ]
+    },
+    {
+      "id": "merchant",
+      "name": "Merchant",
+      "spawn": "Moves in once all players together are carrying more than 50 silver.",
+      "color": "#c4a46a",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "forest"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "desert"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [],
+      "likedNpcs": [
+        "golfer",
+        "nurse"
+      ],
+      "dislikedNpcs": [
+        "tax_collector"
+      ],
+      "hatedNpcs": [
+        "angler"
+      ]
+    },
+    {
+      "id": "nurse",
+      "name": "Nurse",
+      "spawn": "Moves in once the Merchant is housed and someone has more than 100 max life.",
+      "color": "#e7e0ea",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "hallow"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "snow"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "arms_dealer"
+      ],
+      "likedNpcs": [
+        "wizard"
+      ],
+      "dislikedNpcs": [
+        "dryad",
+        "party_girl"
+      ],
+      "hatedNpcs": [
+        "zoologist"
+      ]
+    },
+    {
+      "id": "demolitionist",
+      "name": "Demolitionist",
+      "spawn": "Moves in once a player has an explosive in their inventory.",
+      "color": "#c47a4a",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "underground"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "ocean"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "tavernkeep"
+      ],
+      "likedNpcs": [
+        "mechanic"
+      ],
+      "dislikedNpcs": [
+        "arms_dealer",
+        "goblin_tinkerer"
+      ],
+      "hatedNpcs": []
+    },
+    {
+      "id": "dye_trader",
+      "name": "Dye Trader",
+      "spawn": "Moves in once a player has a dye, a dye material, or a Strange Plant.",
+      "color": "#6a8f5a",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "desert"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "forest"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [],
+      "likedNpcs": [
+        "arms_dealer",
+        "painter"
+      ],
+      "dislikedNpcs": [
+        "steampunker"
+      ],
+      "hatedNpcs": [
+        "pirate"
+      ]
+    },
+    {
+      "id": "angler",
+      "name": "Angler",
+      "spawn": "Found sleeping on an Ocean beach. Talk to him and he moves into a free house.",
+      "color": "#6ea0c4",
+      "sellsPylon": false,
+      "princess": false,
+      "lovedBiomes": [
+        "ocean"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "desert"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [],
+      "likedNpcs": [
+        "demolitionist",
+        "party_girl",
+        "tax_collector"
+      ],
+      "dislikedNpcs": [],
+      "hatedNpcs": [
+        "tavernkeep"
+      ]
+    },
+    {
+      "id": "zoologist",
+      "name": "Zoologist",
+      "spawn": "Moves in once the Bestiary is at least 10% complete.",
+      "color": "#7d6aa8",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "forest"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "desert"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "witch_doctor"
+      ],
+      "likedNpcs": [
+        "golfer"
+      ],
+      "dislikedNpcs": [
+        "angler"
+      ],
+      "hatedNpcs": [
+        "arms_dealer"
+      ]
+    },
+    {
+      "id": "golfer",
+      "name": "Golfer",
+      "spawn": "Found bound in the Underground Desert. Rescue him and he moves into a free house.",
+      "color": "#d2b56a",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "forest"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "underground"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "angler"
+      ],
+      "likedNpcs": [
+        "painter",
+        "zoologist"
+      ],
+      "dislikedNpcs": [
+        "pirate"
+      ],
+      "hatedNpcs": [
+        "merchant"
+      ]
+    },
+    {
+      "id": "arms_dealer",
+      "name": "Arms Dealer",
+      "spawn": "Moves in once a player has bullets, or a gun that fires them.",
+      "color": "#8d7348",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "desert"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "snow"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "nurse"
+      ],
+      "likedNpcs": [
+        "steampunker"
+      ],
+      "dislikedNpcs": [
+        "golfer"
+      ],
+      "hatedNpcs": [
+        "demolitionist"
+      ]
+    },
+    {
+      "id": "tavernkeep",
+      "name": "Tavernkeep",
+      "spawn": "Found after the Eater of Worlds or Brain of Cthulhu is defeated. Rescue him.",
+      "color": "#a33b32",
+      "sellsPylon": false,
+      "princess": false,
+      "lovedBiomes": [
+        "hallow"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "snow"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "demolitionist"
+      ],
+      "likedNpcs": [
+        "goblin_tinkerer"
+      ],
+      "dislikedNpcs": [
+        "guide"
+      ],
+      "hatedNpcs": [
+        "dye_trader"
+      ]
+    },
+    {
+      "id": "stylist",
+      "name": "Stylist",
+      "spawn": "Found bound in a Spider Nest. Rescue her and she moves into a free house.",
+      "color": "#e0a0b4",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "ocean"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "snow"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "dye_trader"
+      ],
+      "likedNpcs": [
+        "pirate"
+      ],
+      "dislikedNpcs": [
+        "tavernkeep"
+      ],
+      "hatedNpcs": [
+        "goblin_tinkerer"
+      ]
+    },
+    {
+      "id": "painter",
+      "name": "Painter",
+      "spawn": "Moves in once at least 8 other town NPCs are in the world.",
+      "color": "#d6d3c4",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "jungle"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "forest"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "dryad"
+      ],
+      "likedNpcs": [
+        "party_girl"
+      ],
+      "dislikedNpcs": [
+        "truffle",
+        "cyborg"
+      ],
+      "hatedNpcs": []
+    },
+    {
+      "id": "dryad",
+      "name": "Dryad",
+      "spawn": "Moves in after a boss other than King Slime is defeated.",
+      "color": "#7dba7a",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "jungle"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "desert"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [],
+      "likedNpcs": [
+        "witch_doctor",
+        "truffle"
+      ],
+      "dislikedNpcs": [
+        "angler",
+        "zoologist"
+      ],
+      "hatedNpcs": [
+        "golfer"
+      ]
+    },
+    {
+      "id": "witch_doctor",
+      "name": "Witch Doctor",
+      "spawn": "Moves in after the Queen Bee is defeated.",
+      "color": "#5c6b48",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "jungle"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "hallow"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [],
+      "likedNpcs": [
+        "dryad",
+        "guide"
+      ],
+      "dislikedNpcs": [
+        "nurse"
+      ],
+      "hatedNpcs": [
+        "truffle"
+      ]
+    },
+    {
+      "id": "party_girl",
+      "name": "Party Girl",
+      "spawn": "Can move in each morning, a 1 in 40 chance, once 14 other town NPCs are present.",
+      "color": "#e07ab0",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "hallow"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "ocean"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "wizard"
+      ],
+      "likedNpcs": [
+        "stylist"
+      ],
+      "dislikedNpcs": [
+        "merchant"
+      ],
+      "hatedNpcs": [
+        "tax_collector"
+      ]
+    },
+    {
+      "id": "goblin_tinkerer",
+      "name": "Goblin Tinkerer",
+      "spawn": "Found bound underground after a Goblin Army is defeated. Rescue him.",
+      "color": "#6aa06a",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "underground"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "jungle"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "mechanic"
+      ],
+      "likedNpcs": [
+        "dye_trader"
+      ],
+      "dislikedNpcs": [
+        "clothier"
+      ],
+      "hatedNpcs": [
+        "stylist"
+      ]
+    },
+    {
+      "id": "clothier",
+      "name": "Clothier",
+      "spawn": "Moves in after Skeletron is defeated.",
+      "color": "#c8b8a0",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "underground"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "hallow"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "truffle"
+      ],
+      "likedNpcs": [
+        "tax_collector"
+      ],
+      "dislikedNpcs": [
+        "nurse"
+      ],
+      "hatedNpcs": [
+        "mechanic"
+      ]
+    },
+    {
+      "id": "mechanic",
+      "name": "Mechanic",
+      "spawn": "Found bound in the Dungeon. Rescue her. Skeletron must be defeated to reach her.",
+      "color": "#c46a4a",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "snow"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "underground"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "goblin_tinkerer"
+      ],
+      "likedNpcs": [
+        "cyborg"
+      ],
+      "dislikedNpcs": [
+        "arms_dealer"
+      ],
+      "hatedNpcs": [
+        "clothier"
+      ]
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "spawn": "Hardmode. Found bound in the Caverns. Rescue him.",
+      "color": "#6a5a9a",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "hallow"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "ocean"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "golfer"
+      ],
+      "likedNpcs": [
+        "merchant"
+      ],
+      "dislikedNpcs": [
+        "witch_doctor"
+      ],
+      "hatedNpcs": [
+        "cyborg"
+      ]
+    },
+    {
+      "id": "tax_collector",
+      "name": "Tax Collector",
+      "spawn": "Hardmode. Throw Purification Powder on a Tortured Soul in the Underworld.",
+      "color": "#8a7048",
+      "sellsPylon": false,
+      "princess": false,
+      "lovedBiomes": [
+        "snow"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "hallow"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "merchant"
+      ],
+      "likedNpcs": [
+        "party_girl"
+      ],
+      "dislikedNpcs": [
+        "demolitionist",
+        "mechanic"
+      ],
+      "hatedNpcs": [
+        "santa"
+      ]
+    },
+    {
+      "id": "truffle",
+      "name": "Truffle",
+      "spawn": "Hardmode. Moves into an available house in a surface Glowing Mushroom biome.",
+      "color": "#d6c6ea",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "mushroom"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "guide"
+      ],
+      "likedNpcs": [
+        "dryad"
+      ],
+      "dislikedNpcs": [
+        "clothier"
+      ],
+      "hatedNpcs": [
+        "witch_doctor"
+      ]
+    },
+    {
+      "id": "pirate",
+      "name": "Pirate",
+      "spawn": "Moves in after a Pirate Invasion is defeated.",
+      "color": "#8a5a3c",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "ocean"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "underground"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "angler"
+      ],
+      "likedNpcs": [
+        "tavernkeep"
+      ],
+      "dislikedNpcs": [
+        "stylist"
+      ],
+      "hatedNpcs": [
+        "guide"
+      ]
+    },
+    {
+      "id": "steampunker",
+      "name": "Steampunker",
+      "spawn": "Moves in after one Mechanical Boss is defeated.",
+      "color": "#c45a3a",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "desert"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "jungle"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [
+        "cyborg"
+      ],
+      "likedNpcs": [
+        "painter"
+      ],
+      "dislikedNpcs": [
+        "dryad",
+        "wizard",
+        "party_girl"
+      ],
+      "hatedNpcs": []
+    },
+    {
+      "id": "cyborg",
+      "name": "Cyborg",
+      "spawn": "Moves in after Plantera is defeated.",
+      "color": "#8aa0a8",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "snow"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [
+        "jungle"
+      ],
+      "hatedBiomes": [],
+      "lovedNpcs": [],
+      "likedNpcs": [
+        "steampunker",
+        "pirate",
+        "stylist"
+      ],
+      "dislikedNpcs": [
+        "zoologist"
+      ],
+      "hatedNpcs": [
+        "wizard"
+      ]
+    },
+    {
+      "id": "santa",
+      "name": "Santa Claus",
+      "spawn": "Moves in after the Frost Legion is defeated, and only from December 15 through 31.",
+      "color": "#c43838",
+      "sellsPylon": true,
+      "princess": false,
+      "lovedBiomes": [
+        "snow"
+      ],
+      "likedBiomes": [],
+      "dislikedBiomes": [],
+      "hatedBiomes": [
+        "desert"
+      ],
+      "lovedNpcs": [],
+      "likedNpcs": [],
+      "dislikedNpcs": [],
+      "hatedNpcs": [
+        "tax_collector"
+      ]
+    },
+    {
+      "id": "princess",
+      "name": "Princess",
+      "spawn": "Moves in once every other town NPC has a house. Santa and town pets are not required.",
+      "color": "#e7b4c8",
+      "sellsPylon": true,
+      "princess": true,
+      "lovedBiomes": [],
+      "likedBiomes": [],
+      "dislikedBiomes": [],
+      "hatedBiomes": [],
+      "lovedNpcs": [],
+      "likedNpcs": [],
+      "dislikedNpcs": [],
+      "hatedNpcs": []
+    }
+  ]
+}

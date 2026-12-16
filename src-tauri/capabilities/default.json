@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Local commands for saves, screen capture, and fishing clicks.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

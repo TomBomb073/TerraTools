@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="premium" data-mode="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TerraTools</title>
+    <script>
+      (function () {
+        var theme = "premium";
+        var mode = "dark";
+        try {
+          var saved = JSON.parse(localStorage.getItem("terratools:ui-theme.json") || "null");
+          var legacy = saved ? null : JSON.parse(localStorage.getItem("terratools:ui-mode.json") || "null");
+          var id = saved && (saved.selectedTheme || saved.theme);
+          var preferred = (saved && (saved.selectedMode || saved.mode)) || (legacy && legacy.mode);
+          if (typeof id === "string" && /^[a-z0-9-]+$/.test(id)) theme = id;
+          if (preferred === "light") mode = "light";
+          if (preferred === "dark" || preferred === "dusk") mode = "dark";
+        } catch (error) {
+          theme = "premium";
+          mode = "dark";
+        }
+        var root = document.documentElement;
+        root.dataset.theme = theme;
+        root.dataset.mode = mode;
+        root.style.colorScheme = mode === "light" ? "light" : "dark";
+      })();
+    </script>
+    <style>
+      html { background: #181931; }
+      html[data-mode="light"] { background: #f6eeef; }
+    </style>
+    <link rel="stylesheet" href="/src/styles/global.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

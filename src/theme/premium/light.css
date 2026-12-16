@@ -1,0 +1,55 @@
+/* Concept 3 — Soft Dashboard. Daytime variant of Premium: same geometry, lighter surfaces. */
+[data-theme="premium"][data-mode="light"] {
+  color-scheme: light;
+  --background: #f6eeef;
+  --surface: #fff8f7;
+  --surface-elevated: #ffffff;
+  --surface-hover: #f8e4e7;
+  --surface-active: #f0d4d8;
+  --text-primary: #181931;
+  --text-secondary: #44174e;
+  --text-muted: #5e3c4a;
+  --accent: #edb658;
+  --accent-hover: #e0a43a;
+  --accent-text: #7a4e10;
+  --accent-soft: #f8e8c4;
+  --accent-secondary: #a34054;
+  --on-accent: #181931;
+  --border: #e6cdd0;
+  --border-strong: #c98994;
+  --card-border-hover: #a34054;
+  --shadow: 0 10px 24px rgba(68, 23, 78, 0.08);
+  --shadow-hover: 0 16px 32px rgba(68, 23, 78, 0.12);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --input-background: #ffffff;
+  --focus-ring: #7a4e10;
+  --sidebar-background: #44174e;
+  --sidebar-text: #f9c6c8;
+  --sidebar-muted: #f0d0d2;
+  --sidebar-hover: rgba(249, 198, 200, 0.14);
+  --sidebar-border: rgba(24, 25, 49, 0.2);
+  --navigation-selected: linear-gradient(90deg, #a34054, #662249);
+  --navigation-selected-text: #ffffff;
+  --card-background: #ffffff;
+  --card-hover: #fff6f4;
+  --card-fill: linear-gradient(180deg, #ffffff, #fff6f5);
+  --icon-well: linear-gradient(160deg, #44174e, #662249);
+  --hero-background:
+    radial-gradient(420px 180px at 92% 0%, rgba(237, 182, 88, 0.34), transparent 68%),
+    linear-gradient(110deg, #fff9f6 0%, #f8e4e6 58%, #f4d5da 100%);
+  --hero-glow: radial-gradient(circle, rgba(237, 182, 88, 0.22), transparent 68%);
+  --hero-text: #181931;
+  --hero-muted: #5e3c4a;
+  --eyebrow: #7a4e10;
+  --gradient-primary: linear-gradient(180deg, #f6c56e, #edb658);
+  --gradient-accent: linear-gradient(110deg, #f8e4e6, #f3d4d8);
+  --app-background:
+    radial-gradient(900px 420px at 100% -10%, rgba(249, 198, 200, 0.9), transparent 70%),
+    radial-gradient(700px 360px at -8% 110%, rgba(237, 182, 88, 0.16), transparent 64%),
+    #f6eeef;
+  --workspace-background: radial-gradient(640px 220px at 100% 0%, rgba(237, 182, 88, 0.16), transparent 70%);
+  --danger: #a34054;
+  --overlay: rgba(24, 25, 49, 0.28);
+  --table-header: #f8e4e7;
+  --row-stripe: rgba(249, 198, 200, 0.45);
+}

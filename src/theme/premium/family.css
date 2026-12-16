@@ -1,0 +1,7 @@
+/* Shared by Premium Dark and Premium Light. Variants change colour, not geometry. */
+:root,
+[data-theme="premium"] {
+  --radius: 14px;
+  --radius-sm: 10px;
+  --ease: 160ms ease;
+}
