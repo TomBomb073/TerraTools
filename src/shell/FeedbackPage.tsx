@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSecrets } from "../services/secrets";
+import { openFeedbackIssue } from "../services/feedback";
 import { BackButton } from "../ui/BackButton";
 import { Button } from "../ui/Button";
 import { PageHeader } from "../ui/PageHeader";
@@ -16,6 +17,7 @@ export function FeedbackPage() {
   const [comment, setComment] = useState("");
   const [slip, setSlip] = useState<{ name: string; comment: string } | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
+  const [showRealFeedback, setShowRealFeedback] = useState(false);
   const [pile, setPile] = useState<string[]>([]);
   const timers = useRef<number[]>([]);
 
@@ -33,13 +35,17 @@ export function FeedbackPage() {
     setPile([]);
     setName("");
     setComment("");
+    setShowRealFeedback(false);
     setPhase("lift");
     const marks: Array<[Phase, number]> = reduced
       ? [["shred", 40], ["done", 500]]
       : [["feed", 420], ["shred", 1680], ["done", 2600]];
     timers.current = marks.map(([next, delay]) => window.setTimeout(() => {
       setPhase(next);
-      if (next === "shred") setPile(strips(text));
+      if (next === "shred") {
+        setPile(strips(text));
+        setShowRealFeedback(true);
+      }
     }, delay));
     timers.current.push(window.setTimeout(() => {
       setPhase("idle");
@@ -109,6 +115,20 @@ export function FeedbackPage() {
           </div>
         </div>
       </div>
+      {showRealFeedback && (
+        <section className="feed-real panel" aria-live="polite">
+          <div>
+            <h3>Send real feedback</h3>
+            <p className="lede">
+              The shredder was just for fun. To reach the developer, open GitHub and submit the form — it creates a
+              public issue on TerraTools (sign in with GitHub).
+            </p>
+          </div>
+          <Button type="button" onClick={() => void openFeedbackIssue()}>
+            Open feedback on GitHub
+          </Button>
+        </section>
+      )}
     </main>
   );
 }

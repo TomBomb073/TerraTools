@@ -1,0 +1,37 @@
+name: Feedback
+description: Share a bug, idea, or note about TerraTools
+title: "[Feedback]: "
+labels:
+  - feedback
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Bug
+        - Idea
+        - Question
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Your feedback
+      description: What happened, or what would you like to see?
+      placeholder: Tell us what you were doing and what you expected…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TerraTools version (optional)
+      placeholder: e.g. 1.0.0
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Acknowledgment
+      options:
+        - label: I understand this is posted publicly on GitHub (no private account data, please).
+          required: true

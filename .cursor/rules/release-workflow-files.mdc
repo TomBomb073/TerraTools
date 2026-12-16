@@ -1,0 +1,31 @@
+---
+description: Editing CI release workflow, Tauri config version, or updater docs
+globs: .github/workflows/**,docs/UPDATES.md,src-tauri/tauri.conf.json,package.json,src-tauri/Cargo.toml
+alwaysApply: false
+---
+
+# Release workflow and version files
+
+## `npm run tauri` script
+
+- GitHub Actions uses `tauriScript: npm run tauri` in `.github/workflows/release.yml`.
+- `package.json` must keep `"tauri": "node scripts/with-cargo.mjs tauri"`.
+
+## Signed updater build
+
+- `src-tauri/tauri.conf.json`: `bundle.createUpdaterArtifacts: true`, `plugins.updater` pubkey + endpoints, Windows `installMode: passive`.
+- Release job needs `TAURI_SIGNING_PRIVATE_KEY` (and password secret only if the key is encrypted).
+- Use `updaterJsonPreferNsis: true` for NSIS-based `latest.json`.
+
+## Workflow validation
+
+- Tag push triggers release on `v*`.
+- `vlatest` is allowed to differ in name; other tags must match `tauri.conf.json` version.
+- Post-build step must fail if `latest.json`, `.exe`, or `.sig` assets are missing.
+
+## After changing version or updater config
+
+- Run `npx tsc --noEmit` and relevant tests.
+- Tell the user **previous version → new version** and the exact tag to push (`vX.Y.Z`).
+- Do not tag or tell the user a release is ready until CI succeeds or they explicitly only want local changes.
+- Point humans to `docs/UPDATES.md` for secrets, manual update-path testing, and the release checklist.

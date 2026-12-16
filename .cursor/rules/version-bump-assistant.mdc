@@ -1,0 +1,53 @@
+---
+description: Read, announce, and sync TerraTools semver before commit/push/release
+alwaysApply: true
+---
+
+# Version bump assistant (releases & friend updates)
+
+## Authoritative version (read before commit, push, or release talk)
+
+Single source of truth is **`src-tauri/tauri.conf.json`** → `version`. It must match:
+
+- `src-tauri/Cargo.toml` → `[package].version`
+- `package.json` → `version`
+
+Installed TerraTools displays this via `getVersion()` in **Settings → Updates**—never hardcode version in React.
+
+## When to run this flow
+
+Run whenever the user mentions **commit**, **push**, **release**, **tag**, **friends can update**, or **ship a version**—or when finishing work that should reach installed users.
+
+Do **not** bump version on every tiny local edit unless a friend-facing release is intended.
+
+## Required user-facing announcement
+
+Before creating a release commit, state clearly:
+
+1. **Current version:** `X.Y.Z` (quote all three files; if they differ, fix mismatch first and say so).
+2. **Proposed version:** `X.Y.(Z+1)` or justified **minor/major** bump.
+3. **Why:** patch = fixes/small changes; minor = new features, same major; major = breaking / new era (e.g. 2.0).
+4. **What friends need:** push to `main` **does not** update anyone; they need tag **`v{proposed}`**, green **Release** workflow, then **Settings → Check for Updates**.
+
+Ask only if bump level is ambiguous and the choice matters.
+
+## Seamless version sync (agent actions)
+
+When preparing a friend-facing release (user agreed or asked to ship):
+
+1. Update **all three** files to the **same** proposed semver.
+2. Include version bump in the **same commit** as release-ready changes (or a dedicated `Bump version to X.Y.Z` commit immediately before tag).
+3. After commit, if user wants GitHub updated, remind or run (if asked):  
+   `git tag -a vX.Y.Z -m "TerraTools X.Y.Z"` → `git push origin main` → `git push origin vX.Y.Z`.  
+   Optional: move **`vlatest`** to the same commit only if the user uses that tag.
+4. Never use tag **`v1.0`** when app version is **`1.0.0`**—use **`v1.0.0`**, **`v1.0.1`**, etc.
+
+## After push (remind in one short block)
+
+- Wait for Actions **Release** on **`vX.Y.Z`** to succeed.
+- Release must include installer, **`latest.json`**, and **`.sig`** files.
+- Friends on older builds: **Settings → Updates → Check for Updates → Download & Install**.
+
+## Version bump without release
+
+If user only wants commits on `main` with **no** friend update yet, announce **Current version** stays **`X.Y.Z`** and do **not** bump unless they ask.

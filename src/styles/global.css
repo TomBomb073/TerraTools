@@ -1342,6 +1342,7 @@ tbody tr:hover { background: var(--surface-hover); }
 .secret-features h3 { margin: 0; font-size: 0.92rem; }
 .feed-back { display: flex; align-items: center; margin-bottom: 16px; }
 .feed-back .back-btn { display: inline-flex; align-items: center; line-height: 1; }
+.page.feedback { display: grid; gap: 20px; }
 .feed-stage {
   position: relative;
   display: grid;
@@ -1349,6 +1350,26 @@ tbody tr:hover { background: var(--surface-hover); }
   gap: 28px;
   align-items: start;
   min-height: 460px;
+}
+.feed-real {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), var(--input-background));
+  box-shadow: var(--card-highlight), 0 0 0 1px rgba(237, 182, 88, 0.12);
+  animation: feed-real-in 0.45s ease;
+}
+.feed-real h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--accent-text); }
+.feed-real .lede { margin: 0; max-width: 52ch; }
+.feed-real .btn { flex-shrink: 0; }
+@keyframes feed-real-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .feed-form { display: grid; align-content: start; gap: 12px; transition: opacity 0.25s ease; }
 .feed-form label { display: grid; gap: 6px; color: var(--text-muted); font-size: 0.82rem; }
@@ -1445,7 +1466,7 @@ tbody tr:hover { background: var(--surface-hover); }
   to { transform: translateY(34px) rotate(var(--strip-tilt)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .paper-note, .shred-strip, .shredder-teeth { animation: none; transition: none; }
+  .paper-note, .shred-strip, .shredder-teeth, .feed-real { animation: none; transition: none; }
 }
 .sr-only {
   position: absolute;

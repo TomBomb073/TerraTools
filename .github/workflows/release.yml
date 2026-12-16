@@ -82,7 +82,7 @@ jobs:
           if (-not $signature) {
             throw "Release $tag is missing updater signature files"
           }
-          gh release download $tag --repo ${{ github.repository }} --pattern latest.json --dir .
+          gh release download $tag --repo ${{ github.repository }} --pattern latest.json --dir . --clobber
           $json = Get-Content latest.json -Raw | ConvertFrom-Json
           if (-not $json.version) { throw "latest.json is missing version" }
           if (-not $json.platforms) { throw "latest.json is missing platforms" }

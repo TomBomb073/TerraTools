@@ -1,0 +1,50 @@
+---
+description: Git branches, semver tags, and GitHub Releases for TerraTools (not user updates)
+alwaysApply: true
+---
+
+# TerraTools releases and version branches
+
+## What updates users
+
+- **Only versioned GitHub Releases** (from `v*` tags) update installed TerraTools via Settings → Updates.
+- Normal commits and pushes to `main` are **development only**; friends do not receive them until a release is published.
+- Full updater details: `docs/UPDATES.md`.
+
+## Branches
+
+- **`main`**: day-to-day features and fixes; target for all new work.
+- **`1.0`**: optional **frozen line** for the offline 1.x era. After **2.0** ships, treat `1.0` as a backup/maintenance branch—not active feature development. Touch only for rare **1.0.x** hotfixes, then tag from that branch.
+- **Do not** create branches for each patch (`1.0.1`, `1.0.2`). Patches are **tags**, not branches.
+- **Do not** create a new major branch until you actually need to maintain the previous major (e.g. `2.0` on `main` while patching `1.0`).
+
+## Tags and naming
+
+- User-facing versions use **semantic tags**: `v1.0.0`, `v1.0.1`, `v2.0.0`. Tag must match app version in `src-tauri/tauri.conf.json` (also align `src-tauri/Cargo.toml` and `package.json`).
+- **`vlatest`**: optional pointer tag for “current stable”; workflow allows it without matching the semver string. Prefer **`vX.Y.Z`** as the canonical release name.
+- **Avoid `v1.0`** when the app version is `1.0.0`—the release workflow rejects that mismatch.
+- Moving `1.0` / `vlatest` does **not** replace tagging each release friends should install.
+
+## Releasing (checklist)
+
+Follow **`.cursor/rules/version-bump-assistant.mdc`**: announce **current → proposed** version, sync all three files, then tag.
+
+1. Bump version in **all three**: `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, `package.json`.
+2. Commit release-ready changes on **`main`** (merge/cherry-pick to **`1.0`** only if maintaining 1.x after 2.0).
+3. Annotated tag: `git tag -a v1.0.1 -m "TerraTools 1.0.1"` then `git push origin main` and `git push origin v1.0.1`.
+4. Confirm GitHub Actions **Release** is green; release must include installer, `latest.json`, and signatures.
+5. Never commit `*.key` or paste the updater **private** key; use GitHub secret `TAURI_SIGNING_PRIVATE_KEY`.
+
+**Push without a new tag does not update friends.** Only a new **`vX.Y.Z`** release changes what **Check for Updates** offers.
+
+## Stable updater infrastructure (do not change casually)
+
+- Bundle id: `com.terratools.desktop`
+- Updater endpoint: `https://github.com/TomBomb073/TerraTools/releases/latest/download/latest.json`
+- `plugins.updater.pubkey` in `tauri.conf.json` must stay paired with the CI signing key.
+
+## When planning 2.0 + online features
+
+- Ship **2.0.0** from **`main`** with tag `v2.0.0`.
+- Freeze **`1.0`** at the last offline release you want preserved.
+- Decide whether 1.x installs should only see 1.0.x updates or may jump to 2.x via the single stable channel (current setup = one GitHub “Latest” release).
