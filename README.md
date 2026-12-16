@@ -47,6 +47,10 @@ npm run desktop
 
 `npm test` runs the tool tests. `npm run dev` opens the interface in a browser. Screen capture only works in the desktop window.
 
-## Release
+## Release and updates
 
-Tag a version, such as `v1.0.0`, and push it. The release workflow builds `TerraTools-Setup.exe` and attaches it to the GitHub release.
+Installed TerraTools builds update from **Settings → Updates**. Releases use Tauri's signed updater and GitHub Releases (`latest.json`).
+
+See [docs/UPDATES.md](docs/UPDATES.md) for version bumps, signing secrets, the release checklist, and update testing.
+
+Tag a version, such as `v1.0.1`, and push it. The release workflow builds the Windows installer, signs updater artifacts, uploads `latest.json`, and publishes the GitHub release.

@@ -13,6 +13,7 @@ const FILES: &[&str] = &[
     "potion-plan.json",
     "dps-setup.json",
     "secret-settings.json",
+    "updater-settings.json",
 ];
 
 fn app_dir() -> Result<PathBuf, String> {

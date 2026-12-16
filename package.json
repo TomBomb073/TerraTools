@@ -1,18 +1,21 @@
 {
   "name": "terratools",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "tauri": "node scripts/with-cargo.mjs tauri",
     "desktop": "node scripts/with-cargo.mjs tauri dev",
     "dist:win": "node scripts/with-cargo.mjs tauri build --bundles nsis"
   },
   "dependencies": {
     "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
     "react": "19.2.1",
     "react-dom": "19.2.1",
     "react-router-dom": "7.10.1"

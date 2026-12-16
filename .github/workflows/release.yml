@@ -5,20 +5,82 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: write
+
 jobs:
-  windows:
+  release:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Verify tag matches application version
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME -replace '^v',''
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($tag -ne $version) {
+            throw "Git tag v$tag does not match src-tauri/tauri.conf.json version $version"
+          }
+          $cargo = Select-String -Path src-tauri/Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1
+          if ($cargo.Matches.Groups[1].Value -ne $version) {
+            throw "Cargo.toml version does not match $version"
+          }
+          $pkg = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($pkg -ne $version) {
+            throw "package.json version does not match $version"
+          }
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      - run: npm ci
+
       - uses: dtolnay/rust-toolchain@stable
+
       - uses: tauri-apps/tauri-action@v0
+        id: tauri
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
           releaseName: TerraTools ${{ github.ref_name }}
-          releaseBody: "Install TerraTools on Windows. No extra runtimes required."
+          releaseBody: |
+            Install TerraTools on Windows. No extra runtimes required.
+
+            Existing installs can update from Settings → Updates → Check for Updates.
+          tauriScript: npm run tauri
           args: --bundles nsis
+          updaterJsonPreferNsis: true
+          includeUpdaterJson: true
+
+      - name: Validate updater release assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          gh release view $tag --repo ${{ github.repository }} --json assets | Out-File release-assets.json
+          $assets = (Get-Content release-assets.json -Raw | ConvertFrom-Json).assets.name
+          if (-not ($assets -contains "latest.json")) {
+            throw "Release $tag is missing latest.json"
+          }
+          $bundle = $assets | Where-Object { $_ -match '\.exe$' -and $_ -notmatch '\.sig$' }
+          if (-not $bundle) {
+            throw "Release $tag is missing a Windows installer executable"
+          }
+          $signature = $assets | Where-Object { $_ -match '\.sig$' }
+          if (-not $signature) {
+            throw "Release $tag is missing updater signature files"
+          }
+          gh release download $tag --repo ${{ github.repository }} --pattern latest.json --dir .
+          $json = Get-Content latest.json -Raw | ConvertFrom-Json
+          if (-not $json.version) { throw "latest.json is missing version" }
+          if (-not $json.platforms) { throw "latest.json is missing platforms" }
+          if (-not $json.platforms.'windows-x86_64') { throw "latest.json is missing windows-x86_64" }
+          if (-not $json.platforms.'windows-x86_64'.url) { throw "latest.json is missing download url" }
+          if (-not $json.platforms.'windows-x86_64'.signature) { throw "latest.json is missing signature" }

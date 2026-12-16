@@ -4,6 +4,7 @@ import { useSettings } from "../services/settings";
 import { Button } from "../ui/Button";
 import { SegmentedControl } from "../ui/SegmentedControl";
 import { Toggle } from "../ui/Toggle";
+import { UpdatesPanel } from "./UpdatesPanel";
 
 const appearance = [
   { id: "dark" as const, label: "Dark" },
@@ -63,6 +64,7 @@ export function SettingsPage() {
             <Button variant="secondary" onClick={() => settings.setPercent(100)}>Reset</Button>
           </div>
         </div>
+        <UpdatesPanel />
         <div className="setting-block">
           <h2>Super secret settings</h2>
           <p className="lede">Turns beta and dev features on. They stay hidden until this is enabled.</p>
