@@ -17,10 +17,15 @@ jobs:
       - name: Verify tag matches application version
         shell: pwsh
         run: |
-          $tag = $env:GITHUB_REF_NAME -replace '^v',''
+          $ref = $env:GITHUB_REF_NAME
           $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
-          if ($tag -ne $version) {
-            throw "Git tag v$tag does not match src-tauri/tauri.conf.json version $version"
+          if ($ref -eq "vlatest") {
+            Write-Host "Releasing latest channel from app version $version"
+          } else {
+            $tag = $ref -replace '^v',''
+            if ($tag -ne $version) {
+              throw "Git tag $ref does not match src-tauri/tauri.conf.json version $version"
+            }
           }
           $cargo = Select-String -Path src-tauri/Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1
           if ($cargo.Matches.Groups[1].Value -ne $version) {
