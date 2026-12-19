@@ -8,7 +8,7 @@ The window uses the Premium theme, with Dark as the default and Light as the day
 
 ## Download
 
-[Download the installer](https://github.com/TomBomb073/TerraTools/releases/download/v1.0.3/TerraTools_1.0.3_x64-setup.exe)
+[Latest release](https://github.com/TomBomb073/TerraTools/releases/latest)
 
 ## What's available
 
