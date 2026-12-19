@@ -6,6 +6,10 @@ Version 1 stays on your machine. There is no account, no shared session, and no 
 
 The window uses the Premium theme, with Dark as the default and Light as the daytime version of the same look. Interface scale is in Settings. Super secret settings stay off until you turn them on, and they only reveal beta and dev features.
 
+## Download
+
+[Download the installer](https://github.com/TomBomb073/TerraTools/releases/download/v1.0.3/TerraTools_1.0.3_x64-setup.exe)
+
 ## What's available
 
 These tools are in the current app.
