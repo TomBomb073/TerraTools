@@ -12,6 +12,7 @@ import { ConsumablesTool } from "./tools/consumables/ConsumablesTool";
 import { DpsTool } from "./tools/dps/DpsTool";
 import { FishingTool } from "./tools/fishing/FishingTool";
 import { HooksTool } from "./tools/hooks/HooksTool";
+import { RodsTool } from "./tools/rods/RodsTool";
 import { HousingTool } from "./tools/housing/HousingTool";
 import { OresTool } from "./tools/ores/OresTool";
 import { PotionsTool } from "./tools/potions/PotionsTool";
@@ -31,6 +32,7 @@ export function App() {
             <Route path="tools/fishing" element={<FishingTool />} />
             <Route path="tools/housing" element={<HousingTool />} />
             <Route path="tools/hooks" element={<HooksTool />} />
+            <Route path="tools/rods" element={<RodsTool />} />
             <Route path="tools/angler-quests" element={<AnglerQuestTool />} />
             <Route path="tools/consumables" element={<ConsumablesTool />} />
             <Route path="tools/ores" element={<OresTool />} />

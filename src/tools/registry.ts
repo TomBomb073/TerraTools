@@ -26,6 +26,14 @@ export const tools: ToolDefinition[] = [
     category: "Reference",
   },
   {
+    id: "fishing-rods",
+    name: "Fishing Rods",
+    description: "Search and sort fishing rods by fishing power, rarity, source, and progression.",
+    icon: "🎣",
+    route: "/tools/rods",
+    category: "Reference",
+  },
+  {
     id: "angler-quests",
     name: "Fishing Quest Progression",
     description: "See Angler quest milestones, guaranteed rewards, random unlocks, and how odds change as you progress.",

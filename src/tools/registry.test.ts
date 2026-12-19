@@ -7,6 +7,7 @@ describe("tool registry", () => {
       "fishing",
       "housing",
       "hooks",
+      "fishing-rods",
       "angler-quests",
       "consumables",
       "ores",
