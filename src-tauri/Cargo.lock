@@ -4883,7 +4883,7 @@ dependencies = [
 
 [[package]]
 name = "terratools"
-version = "1.0.2"
+version = "1.0.3"
 dependencies = [
  "base64 0.22.1",
  "image",
