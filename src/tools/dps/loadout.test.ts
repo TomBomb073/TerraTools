@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { calculateDps } from "./calculate";
 import { DPS_CATALOG } from "./data";
 import {
+  ACCESSORY_SLOTS,
   cleanLoadout,
   contributionLines,
   emptyLoadout,
@@ -11,7 +12,6 @@ import {
   pickerItems,
   placeAccessory,
   resolveLoadout,
-  togglePreset,
 } from "./loadout";
 import { DEFAULT_INPUT, EMPTY_BONUSES, type DpsInput, type Loadout } from "./types";
 
@@ -39,13 +39,19 @@ describe("loadout slots", () => {
     expect(resolved.damage.generic).toBe(0);
   });
 
-  it("puts preset accessories in slots instead of hiding the percent", () => {
-    const melee = togglePreset(emptyLoadout(), "emblem", "melee");
-    expect(melee.accessories[0]).toBe("warrior-emblem");
-    const both = togglePreset(togglePreset(melee, "destroyer", "melee"), "avenger", "melee");
-    expect(both.accessories).toEqual(["warrior-emblem", "destroyer-emblem", "avenger-emblem", "", ""]);
-    const cleared = togglePreset(both, "none", "melee");
-    expect(cleared.accessories.every((id) => id === "")).toBe(true);
+  it("equips emblems through accessory slots and keeps seven slots", () => {
+    expect(emptyLoadout().accessories).toHaveLength(ACCESSORY_SLOTS);
+    expect(ACCESSORY_SLOTS).toBe(7);
+    const melee = placeAccessory(emptyLoadout(), "warrior-emblem", 0);
+    const both = placeAccessory(placeAccessory(melee, "destroyer-emblem", 1), "avenger-emblem", 2);
+    expect(both.accessories.slice(0, 3)).toEqual(["warrior-emblem", "destroyer-emblem", "avenger-emblem"]);
+    expect(both.accessories).toHaveLength(7);
+    const sword = DPS_CATALOG.weapons.find((weapon) => weapon.id === "nights-edge");
+    expect(sword).toBeTruthy();
+    const resolved = resolveLoadout(input({ weaponId: "nights-edge", loadout: both }));
+    expect(resolved.damage.melee).toBe(15);
+    expect(resolved.damage.generic).toBe(12 + 10);
+    expect(resolved.crit.generic).toBe(8);
   });
 
   it("does not equip the same accessory twice", () => {
@@ -124,7 +130,15 @@ describe("loadout slots", () => {
     expect(helmets.every((item) => item.slot === "head")).toBe(true);
     expect(helmets.map((item) => item.id)).toContain("shroomite-helmet");
     expect(helmets.map((item) => item.id)).not.toContain("vortex-breastplate");
-    expect(pickerItems("body", "", "all", [], "").some((item) => item.id === "vortex-breastplate")).toBe(true);
+    expect(helmets.some((item) => item.slot === "body")).toBe(false);
+    const chests = pickerItems("body", "", "all", [], "");
+    expect(chests.every((item) => item.slot === "body")).toBe(true);
+    expect(chests.some((item) => item.id === "vortex-breastplate")).toBe(true);
+    expect(chests.some((item) => item.id === "vortex-helmet" || item.id === "vortex-leggings")).toBe(false);
+    const legs = pickerItems("legs", "", "all", [], "");
+    expect(legs.every((item) => item.slot === "legs")).toBe(true);
+    expect(legs.some((item) => item.id === "vortex-leggings")).toBe(true);
+    expect(legs.some((item) => item.id === "vortex-breastplate")).toBe(false);
     expect(pickerItems("head", "", "ranged", [], "").every((item) => item.tags.includes("ranged"))).toBe(true);
     expect(pickerItems("head", "Shroomite Helmet!", "all", [], "").map((item) => item.id)).toContain("shroomite-helmet");
     expect(pickerItems("accessory", "Hermes", "all", [], "").map((item) => item.name)).toContain("Hermes Boots");
@@ -150,7 +164,39 @@ describe("loadout slots", () => {
     expect(calculateDps(DPS_CATALOG, withHelmet).combinedDps).toBe(calculateDps(DPS_CATALOG, bare).combinedDps);
     expect(resolveLoadout(withGear({ head: "shroomite-mask" })).shroomiteHead).toBe(false);
     expect(resolveLoadout(withGear({ head: "shroomite-headgear" })).shroomiteHead).toBe(false);
-    expect(resolveLoadout(withGear({ accessories: ["stalkers-quiver", "", "", "", ""] })).quiver).toBe(false);
+    expect(resolveLoadout(withGear({ accessories: ["stalkers-quiver", "", "", "", "", "", ""] })).quiver).toBe(false);
+    const watch = gearById("copper-watch");
+    expect(watch?.effects).toEqual([]);
+    const withWatch = resolveLoadout(withGear({ accessories: ["copper-watch", "", "", "", "", "", ""] }));
+    expect(withWatch.damage).toEqual(plain.damage);
+    expect(withWatch.crit).toEqual(plain.crit);
+    expect(calculateDps(DPS_CATALOG, input({ ...melee, loadout: withWatch.loadout })).combinedDps).toBe(calculateDps(DPS_CATALOG, bare).combinedDps);
+  });
+
+  it("points every armour and accessory sprite at a static png on disk", async () => {
+    const fs = (await import("node:fs")) as unknown as {
+      readdirSync: (path: string) => string[];
+      existsSync: (path: string) => boolean;
+    };
+    const folder = "public/assets/dps";
+    const files = new Set(fs.readdirSync(folder));
+    const gear = [
+      ...pickerItems("head", "", "all", [], ""),
+      ...pickerItems("body", "", "all", [], ""),
+      ...pickerItems("legs", "", "all", [], ""),
+      ...pickerItems("accessory", "", "all", [], ""),
+    ];
+    expect(gear).toHaveLength(608);
+    for (const item of gear) {
+      expect(item.icon).toMatch(/\.png$/);
+      expect(files.has(item.icon ?? "")).toBe(true);
+      expect(fs.existsSync(`${folder}/${item.icon ?? ""}`)).toBe(true);
+    }
+    expect(files.has("yoraiz0rs-spell.gif")).toBe(false);
+    expect(files.has("helium-moss-fishing-bobber.gif")).toBe(false);
+    expect([...files].some((name) => name.endsWith(".gif"))).toBe(false);
+    expect(gearById("magic-quiver")?.icon).toBe("magic-quiver.png");
+    expect(gearById("shroomite-helmet")?.icon).toBe("shroomite-helmet.png");
   });
 
   it("shows the modeled contribution and marks effects the weapon cannot use", () => {

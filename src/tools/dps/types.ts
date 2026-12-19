@@ -274,7 +274,7 @@ export const DEFAULT_INPUT: DpsInput = {
     head: "",
     body: "",
     legs: "",
-    accessories: ["", "", "", "", ""],
+    accessories: ["", "", "", "", "", "", ""],
     buffs: [],
     vortexStealth: false,
   },

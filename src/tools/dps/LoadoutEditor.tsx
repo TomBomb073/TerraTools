@@ -12,12 +12,9 @@ import {
   gearById,
   loadoutTotals,
   pickerItems,
-  pickerLines,
   placeAccessory,
-  presetFlags,
   setBuff,
   slotLabel,
-  togglePreset,
   type GearGlyph,
   type GearItem,
   type GearSlot,
@@ -66,7 +63,6 @@ export function LoadoutEditor({
     if (!picker) return [];
     return pickerItems(picker.slot, query, filter, takenIds(loadout, picker), currentItemId(loadout, picker));
   }, [picker, query, filter, loadout]);
-  const flags = presetFlags(loadout, weapon.damageClass);
   const totals = loadoutTotals(loadout, weapon, setup.ammoId);
   const vortexReady = loadout.head === "vortex-helmet" && loadout.body === "vortex-breastplate" && loadout.legs === "vortex-leggings";
   const obsidianCount = [loadout.head === "obsidian-outlaw-hat", loadout.body === "obsidian-longcoat", loadout.legs === "obsidian-pants"].filter(Boolean).length;
@@ -138,33 +134,11 @@ export function LoadoutEditor({
     setPicker(null);
   }
 
-  function setPreset(kind: "none" | "emblem" | "avenger" | "destroyer") {
-    onChange({ loadout: togglePreset(loadout, kind, weapon.damageClass) });
-  }
-
   const place = picker ? placePopover(picker.anchor.getBoundingClientRect()) : null;
   void frame;
 
   return (
     <div className="dps-loadout">
-      <div className="dps-preset-line">
-        <span className="dps-kicker">Preset</span>
-        <div className="dps-chips">
-          <Tooltip content="Removes class emblems, Avenger Emblem, and Destroyer Emblem from accessory slots.">
-            <button type="button" className={`dps-chip ${flags.none ? "is-on" : ""}`} aria-pressed={flags.none} onClick={() => setPreset("none")}>None</button>
-          </Tooltip>
-          <Tooltip content={`Equips the ${CLASS_LABEL[weapon.damageClass].toLowerCase()} emblem for +15% ${CLASS_LABEL[weapon.damageClass].toLowerCase()} damage.`}>
-            <button type="button" className={`dps-chip ${flags.emblem ? "is-on" : ""}`} aria-pressed={flags.emblem} onClick={() => setPreset("emblem")}>Emblem</button>
-          </Tooltip>
-          <Tooltip content="Equips Avenger Emblem for +12% damage.">
-            <button type="button" className={`dps-chip ${flags.avenger ? "is-on" : ""}`} aria-pressed={flags.avenger} onClick={() => setPreset("avenger")}>Avenger</button>
-          </Tooltip>
-          <Tooltip content="Equips Destroyer Emblem for +10% damage and +8% crit.">
-            <button type="button" className={`dps-chip ${flags.destroyer ? "is-on" : ""}`} aria-pressed={flags.destroyer} onClick={() => setPreset("destroyer")}>Destroyer</button>
-          </Tooltip>
-        </div>
-      </div>
-
       <section className="dps-group">
         <h4>Armour</h4>
         <div className="dps-slot-row is-armor">
@@ -302,9 +276,10 @@ export function LoadoutEditor({
                   onClick={() => equip(item)}
                 >
                   <GearIcon item={item} />
-                  <span>
+                  <span className="dps-picker-copy">
                     <strong>{item.name}</strong>
-                    <small>{[slotLabel(item.slot), ...pickerLines(item)].join(" · ")}</small>
+                    <small>{pickerKind(item)}</small>
+                    {item.effects.length > 0 && <small className="is-effect">{item.effects.join(" · ")}</small>}
                   </span>
                 </button>
               </li>
@@ -320,6 +295,12 @@ export function LoadoutEditor({
 }
 
 const GEAR_BUFF_COUNT = 8;
+const CLASS_TAGS = ["melee", "ranged", "magic", "summon"] as const;
+
+function pickerKind(item: GearItem): string {
+  const classes = CLASS_TAGS.filter((tag) => item.tags.includes(tag)).map((tag) => CLASS_LABEL[tag]);
+  return [slotLabel(item.slot), ...classes].join(" · ");
+}
 
 function GearSlotButton({
   slot,
@@ -340,7 +321,7 @@ function GearSlotButton({
 }) {
   const item = itemId ? gearById(itemId) : undefined;
   const lines = item ? contributionLines(item, loadout, weapon, ammoId) : [];
-  const emptyLabel = slot === "buff" && index < 0 ? "Add" : slot === "accessory" ? "Empty" : slotLabel(slot);
+  const emptyLabel = slot === "buff" && index < 0 ? "Add" : slot === "accessory" ? `Accessory ${index + 1}` : slotLabel(slot);
   const button = (
     <button
       type="button"

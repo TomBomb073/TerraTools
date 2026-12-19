@@ -8,10 +8,14 @@ import { SettingsPage } from "./shell/SettingsPage";
 import { SecretsGate } from "./shell/SecretsGate";
 import { Shell } from "./shell/Shell";
 import { AnglerQuestTool } from "./tools/angler/AnglerQuestTool";
+import { BossProgressTool } from "./tools/bosses/BossProgressTool";
 import { ConsumablesTool } from "./tools/consumables/ConsumablesTool";
 import { DpsTool } from "./tools/dps/DpsTool";
 import { FishingTool } from "./tools/fishing/FishingTool";
+import { AxesTool } from "./tools/axes/AxesTool";
+import { HammersTool } from "./tools/hammers/HammersTool";
 import { HooksTool } from "./tools/hooks/HooksTool";
+import { PicksTool } from "./tools/picks/PicksTool";
 import { RodsTool } from "./tools/rods/RodsTool";
 import { HousingTool } from "./tools/housing/HousingTool";
 import { OresTool } from "./tools/ores/OresTool";
@@ -33,7 +37,11 @@ export function App() {
             <Route path="tools/housing" element={<HousingTool />} />
             <Route path="tools/hooks" element={<HooksTool />} />
             <Route path="tools/rods" element={<RodsTool />} />
+            <Route path="tools/picks" element={<PicksTool />} />
+            <Route path="tools/axes" element={<AxesTool />} />
+            <Route path="tools/hammers" element={<HammersTool />} />
             <Route path="tools/angler-quests" element={<AnglerQuestTool />} />
+            <Route path="tools/bosses" element={<BossProgressTool />} />
             <Route path="tools/consumables" element={<ConsumablesTool />} />
             <Route path="tools/ores" element={<OresTool />} />
             <Route path="tools/potions" element={<PotionsTool />} />

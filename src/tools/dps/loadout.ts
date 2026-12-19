@@ -1,7 +1,7 @@
 import gearCatalog from "./gear.json";
 import { EMPTY_BONUSES, type BonusPercents, type DamageClass, type DpsInput, type Loadout, type Weapon } from "./types";
 
-export const ACCESSORY_SLOTS = 5;
+export const ACCESSORY_SLOTS = 7;
 
 export type GearSlot = "head" | "body" | "legs" | "accessory" | "buff";
 export type GearGlyph = "helmet" | "chest" | "legs" | "quiver" | "emblem" | "flask" | "charm";
@@ -384,8 +384,6 @@ export const CLASS_EMBLEM: Record<DamageClass, string> = {
   summon: "summoner-emblem",
 };
 
-export const PRESET_ACCESSORIES = new Set<string>([...Object.values(CLASS_EMBLEM), "avenger-emblem", "destroyer-emblem"]);
-
 export const ACCESSORY_FILTERS = ["all", "general", "melee", "ranged", "magic", "summon", "damage", "crit", "speed", "utility"] as const;
 export const ARMOR_FILTERS = ["all", "melee", "ranged", "magic", "summon"] as const;
 export const BUFF_FILTERS = ["all", "damage", "crit", "ranged", "magic", "summon", "utility"] as const;
@@ -411,8 +409,12 @@ const SLOT_LABEL: Record<GearSlot, string> = {
   buff: "Buff",
 };
 
+export function emptyAccessories(): string[] {
+  return Array.from({ length: ACCESSORY_SLOTS }, () => "");
+}
+
 export function emptyLoadout(): Loadout {
-  return { head: "", body: "", legs: "", accessories: ["", "", "", "", ""], buffs: [], vortexStealth: false };
+  return { head: "", body: "", legs: "", accessories: emptyAccessories(), buffs: [], vortexStealth: false };
 }
 
 export function gearById(id: string): GearItem | undefined {
@@ -572,26 +574,6 @@ export function clearBuff(loadout: Loadout, index: number): Loadout {
   return { ...loadout, buffs: loadout.buffs.filter((_, slot) => slot !== index) };
 }
 
-export function togglePreset(loadout: Loadout, kind: "none" | "emblem" | "avenger" | "destroyer", damageClass: DamageClass): Loadout {
-  if (kind === "none") {
-    return { ...loadout, accessories: loadout.accessories.map((id) => (PRESET_ACCESSORIES.has(id) ? "" : id)) };
-  }
-  const id = kind === "emblem" ? CLASS_EMBLEM[damageClass] : kind === "avenger" ? "avenger-emblem" : "destroyer-emblem";
-  if (loadout.accessories.includes(id)) {
-    return { ...loadout, accessories: loadout.accessories.map((slot) => (slot === id ? "" : slot)) };
-  }
-  return placeAccessory(loadout, id, null);
-}
-
-export function presetFlags(loadout: Loadout, damageClass: DamageClass): { none: boolean; emblem: boolean; avenger: boolean; destroyer: boolean } {
-  const equipped = new Set(loadout.accessories.filter(Boolean));
-  const emblem = equipped.has(CLASS_EMBLEM[damageClass]);
-  const avenger = equipped.has("avenger-emblem");
-  const destroyer = equipped.has("destroyer-emblem");
-  const anyPreset = loadout.accessories.some((id) => PRESET_ACCESSORIES.has(id));
-  return { none: !anyPreset, emblem, avenger, destroyer };
-}
-
 export function cleanLoadout(raw: Partial<Loadout> | undefined): Loadout {
   const blank = emptyLoadout();
   if (!raw) return blank;
@@ -646,7 +628,7 @@ export function migrateLegacy(saved: Partial<DpsInput>): { loadout: Loadout; dam
   if (saved.moltenQuiver) accessories.push("molten-quiver");
   const preset = takenPreset(damage, crit);
   if (preset) accessories.push(preset);
-  loadout.accessories = [...accessories, "", "", "", "", ""].slice(0, ACCESSORY_SLOTS);
+  loadout.accessories = [...accessories, ...emptyAccessories()].slice(0, ACCESSORY_SLOTS);
   const buffs: Array<[boolean | undefined, string]> = [
     [saved.archery, "archery"],
     [saved.wellFed, "well-fed"],

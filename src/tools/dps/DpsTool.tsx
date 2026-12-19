@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { asset } from "../../services/assets";
 import { readJson, writeJson } from "../../services/storage";
 import { BackButton } from "../../ui/BackButton";
 import { Toggle } from "../../ui/Toggle";
@@ -141,7 +142,7 @@ export function DpsTool() {
                     {matches.map((entry) => (
                       <li key={entry.id}>
                         <button type="button" className="dps-result" onClick={() => selectWeapon(entry.id)}>
-                          <Mark weapon={entry} />
+                          <WeaponIcon weapon={entry} />
                           <span className="dps-result-copy">
                             <strong>{entry.name}</strong>
                             <small>
@@ -163,7 +164,7 @@ export function DpsTool() {
               </div>
             ) : (
               <div className="dps-identity">
-                <Mark weapon={weapon} />
+                <WeaponIcon weapon={weapon} />
                 <div>
                   <h3>{weapon.name}</h3>
                   <p>{CLASS_LABEL[weapon.damageClass]} · {result.primary.modifierName}</p>
@@ -389,6 +390,20 @@ function NumberField({ label, value, onChange, suffix }: { label: string; value:
         {suffix && <em>{suffix}</em>}
       </span>
     </label>
+  );
+}
+
+function WeaponIcon({ weapon }: { weapon: Weapon }) {
+  const [broken, setBroken] = useState(false);
+  if (broken) return <Mark weapon={weapon} />;
+  return (
+    <img
+      className="dps-weapon-icon"
+      alt=""
+      draggable={false}
+      src={asset(`assets/dps/weapons/${weapon.id}.png`)}
+      onError={() => setBroken(true)}
+    />
   );
 }
 

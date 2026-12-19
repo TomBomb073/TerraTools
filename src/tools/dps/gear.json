@@ -3361,7 +3361,7 @@
       "name": "Yoraiz0r's Spell",
       "slot": "accessory",
       "tags": [],
-      "icon": "yoraiz0rs-spell.gif"
+      "icon": "yoraiz0rs-spell.png"
     },
     {
       "id": "jims-wings",
@@ -4315,7 +4315,7 @@
       "name": "Helium Moss Fishing Bobber",
       "slot": "accessory",
       "tags": [],
-      "icon": "helium-moss-fishing-bobber.gif"
+      "icon": "helium-moss-fishing-bobber.png"
     },
     {
       "id": "ash-wood-helmet",

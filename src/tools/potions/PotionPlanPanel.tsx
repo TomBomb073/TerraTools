@@ -88,7 +88,16 @@ export function PotionPlanPanel({
                       <ItemSprite id={line.id} />
                       <span className="potion-compact-copy">
                         <strong>{line.name}</strong>
-                        <Meter current={line.owned} total={line.required} />
+                        <Meter
+                          current={line.owned}
+                          total={line.required}
+                          decreaseLabel={`Decrease ${line.name}`}
+                          increaseLabel={`Increase ${line.name}`}
+                          decreaseDisabled={line.owned <= 0}
+                          increaseDisabled={line.owned >= MAX_OWNED}
+                          onDecrease={() => onOwned(line.id, line.owned - 1)}
+                          onIncrease={() => onOwned(line.id, line.owned + 1)}
+                        />
                       </span>
                     </div>
                   </HoverDetail>
@@ -110,6 +119,7 @@ function Meter({
   total,
   decreaseLabel,
   increaseLabel,
+  decreaseDisabled,
   increaseDisabled,
   onDecrease,
   onIncrease,
@@ -118,6 +128,7 @@ function Meter({
   total: number;
   decreaseLabel?: string;
   increaseLabel?: string;
+  decreaseDisabled?: boolean;
   increaseDisabled?: boolean;
   onDecrease?: () => void;
   onIncrease?: () => void;
@@ -132,6 +143,7 @@ function Meter({
           <button
             type="button"
             aria-label={decreaseLabel}
+            disabled={decreaseDisabled}
             onMouseDown={(event) => event.stopPropagation()}
             onClick={(event) => {
               event.stopPropagation();
